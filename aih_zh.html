@@ -1,0 +1,1498 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI 代理人 Harness 終極指南：2026 年度回顧與 2027 趨勢展望</title>
+
+  <!-- Google Fonts: Noto Sans TC & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans TC"', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            brand: {
+              indigo: '#4F46E5',
+              emerald: '#0D9488',
+              amber: '#D97706',
+              rose: '#E11D48',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Chart.js via CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+  <!-- Lucide Icons via CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    /* Custom scrollbar & subtle editorial polish */
+    ::-webkit-scrollbar { width: 8px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 9999px; }
+    .dark ::-webkit-scrollbar-thumb { background: #334155; }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* SVG animated dash for interactive loop */
+    @keyframes dashFlow {
+      to { stroke-dashoffset: -24; }
+    }
+    .animate-dash {
+      stroke-dasharray: 6 6;
+      animation: dashFlow 1s linear infinite;
+    }
+
+    /* Subtle card hover elevation */
+    .editorial-card {
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .editorial-card:hover {
+      transform: translateY(-2px);
+    }
+
+    /* Active nav indicator */
+    .nav-link.active {
+      color: #4F46E5;
+      background-color: rgba(79, 70, 229, 0.08);
+      font-weight: 700;
+    }
+    .dark .nav-link.active {
+      color: #818CF8;
+      background-color: rgba(129, 140, 248, 0.14);
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-indigo-200 dark:selection:bg-indigo-800 transition-colors duration-200">
+
+  <!-- Reading Progress Bar -->
+  <div class="fixed top-0 left-0 w-full h-1 z-50 bg-slate-200/70 dark:bg-slate-800/70">
+    <div id="reading-progress" class="h-full bg-gradient-to-r from-indigo-600 via-teal-500 to-emerald-500 w-0 transition-all duration-100"></div>
+  </div>
+
+  <!-- Sticky Top Navigation -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-white/85 dark:bg-slate-950/85 border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 gap-3">
+        <!-- Logo / Title -->
+        <a href="#sec-overview" class="flex items-center gap-2.5 shrink-0 group">
+          <div class="w-8 h-8 rounded-lg bg-indigo-600 flex items-center justify-center text-white font-mono font-bold text-sm shadow-sm group-hover:bg-indigo-500 transition">
+            TP
+          </div>
+          <div class="hidden sm:block">
+            <div class="text-sm font-bold tracking-tight leading-none">Harness 終極指南</div>
+            <div class="text-[11px] text-slate-500 dark:text-slate-400 font-mono mt-0.5">STATE OF HARNESS 2026</div>
+          </div>
+        </a>
+
+        <!-- Section Nav Links -->
+        <nav id="top-nav" class="flex items-center gap-1 overflow-x-auto no-scrollbar py-1">
+          <a href="#sec-overview" data-section="sec-overview" class="nav-link active whitespace-nowrap px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition">1. 總覽與悖論</a>
+          <a href="#sec-anatomy" data-section="sec-anatomy" class="nav-link whitespace-nowrap px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition">2. 架構解剖學</a>
+          <a href="#sec-acts" data-section="sec-acts" class="nav-link whitespace-nowrap px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition">3. 2026 四幕與圖表</a>
+          <a href="#sec-playbook" data-section="sec-playbook" class="nav-link whitespace-nowrap px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition">4. 實戰診斷與生態</a>
+          <a href="#sec-future" data-section="sec-future" class="nav-link whitespace-nowrap px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition">5. 2027 趨勢與啟示</a>
+        </nav>
+
+        <!-- Dark Mode Toggle -->
+        <button id="theme-toggle" aria-label="切換深淺色模式" class="shrink-0 p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-100/70 dark:bg-slate-800/70 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+          <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
+          <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-24">
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 1: HERO, 30-SECOND BRIEF & THE 2026 PARADOX                   -->
+    <!-- ===================================================================== -->
+    <section id="sec-overview" class="pt-10 sm:pt-14 pb-16 scroll-mt-20">
+      <!-- Hero Banner -->
+      <div class="relative overflow-hidden rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm p-6 sm:p-10 lg:p-12">
+        <div class="absolute -top-24 -right-24 w-72 h-72 bg-indigo-500/10 dark:bg-indigo-500/15 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -left-24 w-72 h-72 bg-teal-500/10 dark:bg-teal-500/15 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="relative z-10 max-w-4xl">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/70 border border-indigo-200/80 dark:border-indigo-800/80 text-indigo-700 dark:text-indigo-300 text-xs font-bold tracking-wide mb-5">
+            <span class="w-2 h-2 rounded-full bg-indigo-600 dark:bg-indigo-400 animate-pulse"></span>
+            2026 年度深度專題 · Turing Post 導讀 · 作者 Ksenia Se
+          </div>
+
+          <h1 class="text-3xl sm:text-5xl font-black tracking-tight text-slate-900 dark:text-white leading-tight">
+            AI 代理人 <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-teal-600 dark:from-indigo-400 dark:to-teal-400">Harness</span> 終極指南
+          </h1>
+          <p class="mt-4 text-base sm:text-xl text-slate-600 dark:text-slate-300 leading-relaxed max-w-3xl">
+            2026 年度回顧、實戰手冊與 2027 年趨勢展望。當模型負責思考與預測 Token，包覆在外的 Harness 才是將想法化為行動、守住權限並扛起正式環境的真正作業系統。
+          </p>
+
+          <!-- Formula Banner -->
+          <div class="mt-7 p-4 sm:p-5 rounded-2xl bg-slate-900 dark:bg-slate-950 border border-slate-800 text-slate-100 shadow-inner">
+            <div class="text-[11px] uppercase tracking-widest text-slate-400 font-mono mb-2">2026 核心架構公式</div>
+            <div class="font-mono text-sm sm:text-lg font-semibold flex flex-wrap items-center gap-2 sm:gap-3">
+              <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-white">Agent</span>
+              <span class="text-slate-400">=</span>
+              <span class="px-2.5 py-1 rounded-lg bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">Model (CPU)</span>
+              <span class="text-slate-400">+</span>
+              <span class="px-2.5 py-1 rounded-lg bg-teal-500/20 text-teal-300 border border-teal-500/30">Harness (OS)</span>
+              <span class="text-slate-400">+</span>
+              <span class="px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-300 border border-amber-500/30">LoRA (驅動程式)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2026 KPI Strip -->
+      <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="editorial-card rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">基準測試逆轉</span>
+            <i data-lucide="arrow-left-right" class="w-4 h-4 text-indigo-500"></i>
+          </div>
+          <div class="mt-2 text-3xl font-black font-mono text-slate-900 dark:text-white">38 <span class="text-base font-sans font-bold">個百分點</span></div>
+          <p class="mt-1.5 text-xs text-slate-600 dark:text-slate-400 leading-relaxed">完全不動參數，僅更換 Harness 就讓 Claude Opus 5 與 GPT-6 Astra 表現差距大逆轉。</p>
+        </div>
+
+        <div class="editorial-card rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-teal-600 dark:text-teal-400">開源核彈</span>
+            <i data-lucide="star" class="w-4 h-4 text-teal-500"></i>
+          </div>
+          <div class="mt-2 text-3xl font-black font-mono text-slate-900 dark:text-white">~30 <span class="text-base font-sans font-bold">萬顆星</span></div>
+          <p class="mt-1.5 text-xs text-slate-600 dark:text-slate-400 leading-relaxed">MIT 授權開源的 DeepSeek Harness (dsh) 逼近 30 萬 GitHub 星數，掀翻專有護城河。</p>
+        </div>
+
+        <div class="editorial-card rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-rose-600 dark:text-rose-400">單任務成本落差</span>
+            <i data-lucide="flame" class="w-4 h-4 text-rose-500"></i>
+          </div>
+          <div class="mt-2 text-3xl font-black font-mono text-slate-900 dark:text-white">1.8–5×</div>
+          <p class="mt-1.5 text-xs text-slate-600 dark:text-slate-400 leading-relaxed">同模型跨 Harness 成本相差高達 5 倍，且 64.5% 預算白白耗於失敗與逾時。</p>
+        </div>
+
+        <div class="editorial-card rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">LoRA 驅動程式</span>
+            <i data-lucide="cpu" class="w-4 h-4 text-amber-500"></i>
+          </div>
+          <div class="mt-2 text-3xl font-black font-mono text-slate-900 dark:text-white">319 <span class="text-base font-sans font-bold">MB</span></div>
+          <p class="mt-1.5 text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Hugging Face Pi 專屬適配器體積，讓 Qwen3.8-27B 在 SWE-bench Pro 暴增 +25.5%。</p>
+        </div>
+      </div>
+
+      <!-- The Great 2026 Paradox Split Card -->
+      <div class="mt-10 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">The Great 2026 Paradox</span>
+            <h2 class="text-2xl sm:text-3xl font-black mt-1">2026 年的巨大悖論：雙方竟然都對了？</h2>
+          </div>
+          <span class="text-xs px-3 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-medium self-start sm:self-auto">
+            丟掉拐杖 ≠ 刪掉作業系統
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Left: Minimalists -->
+          <div class="rounded-2xl bg-amber-50/70 dark:bg-amber-950/25 border border-amber-200/80 dark:border-amber-800/60 p-5">
+            <div class="flex items-center gap-2.5 mb-3">
+              <div class="w-9 h-9 rounded-xl bg-amber-500/15 text-amber-600 dark:text-amber-400 flex items-center justify-center">
+                <i data-lucide="scissors" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h3 class="font-bold text-lg text-slate-900 dark:text-white">精簡派：刪除行為拐杖</h3>
+                <p class="text-xs text-amber-700 dark:text-amber-300">「提示詞越少，前沿模型越自由」</p>
+              </div>
+            </div>
+            <ul class="space-y-2.5 text-sm text-slate-700 dark:text-slate-300">
+              <li class="flex items-start gap-2"><span class="text-amber-600 font-bold">•</span><span><strong>Claude Code</strong>：推出 Opus 5 時刪去約 <strong>80%</strong> 系統提示詞，Opus 5.5 再度精簡。</span></li>
+              <li class="flex items-start gap-2"><span class="text-amber-600 font-bold">•</span><span><strong>Cursor</strong>：大幅刪減約 <strong>66%</strong> 系統提示詞，減少每輪 Token 浪費。</span></li>
+              <li class="flex items-start gap-2"><span class="text-amber-600 font-bold">•</span><span><strong>Philipp Schmid (DeepMind)</strong>：演講題目直呼《我刪掉了 <strong>90%</strong> 的 Harness，而且效果更好》。</span></li>
+              <li class="flex items-start gap-2"><span class="text-amber-600 font-bold">•</span><span><strong>微軟研究院 Freehand</strong>：固定工作流對弱模型是拐杖，對前沿模型卻是牢籠。</span></li>
+            </ul>
+          </div>
+
+          <!-- Right: Infrastructure Builders -->
+          <div class="rounded-2xl bg-indigo-50/70 dark:bg-indigo-950/25 border border-indigo-200/80 dark:border-indigo-800/60 p-5">
+            <div class="flex items-center gap-2.5 mb-3">
+              <div class="w-9 h-9 rounded-xl bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
+                <i data-lucide="layers" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h3 class="font-bold text-lg text-slate-900 dark:text-white">基建派：打造作業系統</h3>
+                <p class="text-xs text-indigo-700 dark:text-indigo-300">「進入正式環境，你需要更強的系統軟體」</p>
+              </div>
+            </div>
+            <ul class="space-y-2.5 text-sm text-slate-700 dark:text-slate-300">
+              <li class="flex items-start gap-2"><span class="text-indigo-600 font-bold">•</span><span><strong>DeepSeek Harness</strong>：即時外掛執行環境（Cordis），讓代理人任務途中自造工具並乾淨卸載。</span></li>
+              <li class="flex items-start gap-2"><span class="text-indigo-600 font-bold">•</span><span><strong>Meta Muse</strong>：Linux eBPF 污染外流追蹤、外部 Sentinel 權限引擎與代理憑證。</span></li>
+              <li class="flex items-start gap-2"><span class="text-indigo-600 font-bold">•</span><span><strong>Super-agent 路由</strong>：非同步中斷、5 秒背景化與 SQLite 檢查點當機恢復。</span></li>
+              <li class="flex items-start gap-2"><span class="text-indigo-600 font-bold">•</span><span><strong>Anthropic Managed Agents</strong>：將大腦、沙盒雙手與持久化工作階段徹底分離。</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Custom SVG Evolution Timeline (2022 -> 2025 -> 2026) -->
+        <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
+          <div class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-4">AI 工程典範的三次躍遷</div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="relative rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700/70 p-4">
+              <div class="flex items-center gap-3 mb-2">
+                <svg class="w-10 h-10 shrink-0" viewBox="0 0 40 40" fill="none">
+                  <rect width="40" height="40" rx="10" class="fill-slate-200 dark:fill-slate-700"/>
+                  <circle cx="20" cy="18" r="7" class="stroke-slate-600 dark:stroke-slate-300" stroke-width="2"/>
+                  <path d="M14 29h12M16 25h8" class="stroke-slate-500 dark:stroke-slate-400" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                <div>
+                  <div class="text-xs font-mono font-bold text-slate-500 dark:text-slate-400">2022 – 2024</div>
+                  <div class="font-bold text-slate-900 dark:text-white">提示詞工程</div>
+                </div>
+              </div>
+              <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">教會我們如何與「缸中之腦」對話，靠精巧措辭引導單次輸出。</p>
+            </div>
+
+            <div class="relative rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700/70 p-4">
+              <div class="flex items-center gap-3 mb-2">
+                <svg class="w-10 h-10 shrink-0" viewBox="0 0 40 40" fill="none">
+                  <rect width="40" height="40" rx="10" class="fill-teal-100 dark:fill-teal-900/50"/>
+                  <rect x="11" y="13" width="18" height="14" rx="2" class="stroke-teal-600 dark:stroke-teal-400" stroke-width="2"/>
+                  <path d="M15 18h10M15 22h6" class="stroke-teal-600 dark:stroke-teal-400" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                <div>
+                  <div class="text-xs font-mono font-bold text-teal-600 dark:text-teal-400">2025</div>
+                  <div class="font-bold text-slate-900 dark:text-white">上下文工程</div>
+                </div>
+              </div>
+              <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">教會我們該在它的「書桌」上擺放哪些正確文件、範例與記憶。</p>
+            </div>
+
+            <div class="relative rounded-2xl bg-indigo-50/80 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800 p-4">
+              <div class="flex items-center gap-3 mb-2">
+                <svg class="w-10 h-10 shrink-0" viewBox="0 0 40 40" fill="none">
+                  <rect width="40" height="40" rx="10" class="fill-indigo-600"/>
+                  <path d="M12 28V15l8-5 8 5v13H12z" stroke="white" stroke-width="2" stroke-linejoin="round"/>
+                  <rect x="17" y="21" width="6" height="7" stroke="white" stroke-width="2"/>
+                </svg>
+                <div>
+                  <div class="text-xs font-mono font-bold text-indigo-600 dark:text-indigo-400">2026</div>
+                  <div class="font-bold text-slate-900 dark:text-white">Harness 工程</div>
+                </div>
+              </div>
+              <p class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">蓋起「整間辦公室」——接好工具線路、鎖上保險箱、裝警報器，並確保明天工作依然完好。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 2: ANATOMY OF A MODERN HARNESS                                -->
+    <!-- ===================================================================== -->
+    <section id="sec-anatomy" class="py-12 border-t border-slate-200 dark:border-slate-800 scroll-mt-20">
+      <div class="mb-8">
+        <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Part I · Architecture Anatomy</span>
+        <h2 class="text-2xl sm:text-3xl font-black mt-1">現代 Harness 解剖學：從 25 行迴圈到安全邊界</h2>
+        <p class="mt-2 text-sm sm:text-base text-slate-600 dark:text-slate-400 max-w-3xl">
+          正如 Simon Willison 所言：「LLM 代理人就是透過在迴圈中反覆執行工具來達成目標。」點擊下方模擬器，觀察模型如何在受控迴圈中修復變慢的網站，以及為何最終發布權必須留在代理人觸碰不到的盒外。
+        </p>
+      </div>
+
+      <!-- Interactive SVG Diagram 1: Who gets to ship the fix? -->
+      <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+          <div>
+            <h3 class="text-lg sm:text-xl font-bold">誰有權限發布修復？— 25 行迴圈與安全邊界模擬器</h3>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">場景：昨天部署後公司網站變慢，代理人進入 <code class="font-mono text-indigo-600 dark:text-indigo-400">while(true)</code> 除錯迴圈</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="sim-step-btn" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs sm:text-sm font-bold shadow-sm transition">
+              <i data-lucide="play" class="w-4 h-4"></i>
+              <span id="sim-btn-text">逐步模擬除錯流程 (1/4)</span>
+            </button>
+            <button id="sim-reset-btn" class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition" title="重設模擬">
+              <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Step Status Banner -->
+        <div id="sim-status" class="mb-6 p-3.5 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm text-slate-700 dark:text-slate-200 flex items-center gap-3">
+          <span class="px-2 py-0.5 rounded-md bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-mono text-xs font-bold shrink-0" id="sim-badge">STEP 0</span>
+          <span id="sim-desc">準備就緒：網站回應變慢。點擊「逐步模擬除錯流程」觀察 Model、Harness 與外部安全邊界的協作。</span>
+        </div>
+
+        <!-- Responsive Interactive SVG -->
+        <div class="w-full overflow-x-auto">
+          <svg id="loop-svg" viewBox="0 0 880 390" class="w-full min-w-[640px] h-auto select-none">
+            <defs>
+              <marker id="arrow-indigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#4F46E5" />
+              </marker>
+              <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#0D9488" />
+              </marker>
+              <marker id="arrow-rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#E11D48" />
+              </marker>
+            </defs>
+
+            <!-- Agent Loop Container -->
+            <rect x="20" y="16" width="840" height="175" rx="20" class="fill-slate-50 dark:fill-slate-800/40 stroke-slate-200 dark:stroke-slate-700" stroke-width="1.5" />
+            <text x="440" y="40" text-anchor="middle" class="fill-slate-400 dark:fill-slate-500 text-[11px] font-mono font-bold" letter-spacing="2">THE AGENT LOOP (while true)</text>
+
+            <!-- Model Node -->
+            <g id="node-model" class="transition-opacity duration-300">
+              <rect x="55" y="58" width="240" height="110" rx="16" class="fill-indigo-50 dark:fill-indigo-950/60 stroke-indigo-300 dark:stroke-indigo-700" stroke-width="2" />
+              <text x="175" y="92" text-anchor="middle" class="fill-indigo-700 dark:fill-indigo-300 text-base font-bold">Model 模型 (CPU)</text>
+              <text x="175" y="116" text-anchor="middle" class="fill-slate-600 dark:fill-slate-300 text-xs">負責思考、規劃下一步</text>
+              <text x="175" y="136" text-anchor="middle" class="fill-slate-500 dark:fill-slate-400 text-xs">並發出工具呼叫請求</text>
+            </g>
+
+            <!-- Harness Node -->
+            <g id="node-harness" class="transition-opacity duration-300">
+              <rect x="585" y="58" width="240" height="110" rx="16" class="fill-teal-50 dark:fill-teal-950/60 stroke-teal-300 dark:stroke-teal-700" stroke-width="2" />
+              <text x="705" y="92" text-anchor="middle" class="fill-teal-700 dark:fill-teal-300 text-base font-bold">Harness 系統層 (OS)</text>
+              <text x="705" y="116" text-anchor="middle" class="fill-slate-600 dark:fill-slate-300 text-xs">檢查權限、於沙盒執行 Bash</text>
+              <text x="705" y="136" text-anchor="middle" class="fill-slate-500 dark:fill-slate-400 text-xs">並將結果寫回上下文歷史</text>
+            </g>
+
+            <!-- Top Arrow: Model -> Harness -->
+            <path id="path-req" d="M 305 90 L 573 90" stroke="#4F46E5" stroke-width="2.5" fill="none" marker-end="url(#arrow-indigo)" opacity="0.35" />
+            <rect x="368" y="64" width="144" height="22" rx="6" class="fill-white dark:fill-slate-900 stroke-indigo-200 dark:stroke-indigo-800" stroke-width="1" />
+            <text x="440" y="79" text-anchor="middle" class="fill-indigo-600 dark:fill-indigo-400 text-[11px] font-bold">工具請求：「執行測試」</text>
+
+            <!-- Bottom Arrow: Harness -> Model -->
+            <path id="path-res" d="M 575 138 L 307 138" stroke="#0D9488" stroke-width="2.5" fill="none" marker-end="url(#arrow-teal)" opacity="0.35" />
+            <rect x="368" y="144" width="144" height="22" rx="6" class="fill-white dark:fill-slate-900 stroke-teal-200 dark:stroke-teal-800" stroke-width="1" />
+            <text x="440" y="159" text-anchor="middle" class="fill-teal-600 dark:fill-teal-400 text-[11px] font-bold">工具結果：「測試通過」</text>
+
+            <!-- Downward Arrow to Outside Control -->
+            <path id="path-gate" d="M 705 170 L 705 215" stroke="#E11D48" stroke-width="2.5" fill="none" marker-end="url(#arrow-rose)" opacity="0.35" />
+
+            <!-- Outside Agent's Control Dashed Shield Zone -->
+            <g id="node-outside">
+              <rect x="20" y="218" width="840" height="156" rx="20" class="fill-rose-50/50 dark:fill-rose-950/20 stroke-rose-400 dark:stroke-rose-700" stroke-width="2" stroke-dasharray="8 6" />
+              <text x="440" y="244" text-anchor="middle" class="fill-rose-600 dark:fill-rose-400 text-xs font-bold tracking-wider">🛡️ 位於代理人控制範圍之外（OUTSIDE THE AGENT'S CONTROL）</text>
+
+              <!-- 3 External Pillars -->
+              <rect x="48" y="260" width="242" height="54" rx="12" class="fill-white dark:fill-slate-900 stroke-slate-200 dark:stroke-slate-700" stroke-width="1.5" />
+              <text x="169" y="284" text-anchor="middle" class="fill-slate-800 dark:fill-slate-100 text-xs font-bold">🔒 部署權限 (Deployment)</text>
+              <text x="169" y="302" text-anchor="middle" class="fill-slate-500 dark:fill-slate-400 text-[11px]">代理憑證與外部 IAM 控管</text>
+
+              <rect x="319" y="260" width="242" height="54" rx="12" class="fill-white dark:fill-slate-900 stroke-slate-200 dark:stroke-slate-700" stroke-width="1.5" />
+              <text x="440" y="284" text-anchor="middle" class="fill-slate-800 dark:fill-slate-100 text-xs font-bold">📜 工作階段歷史 (Session)</text>
+              <text x="440" y="302" text-anchor="middle" class="fill-slate-500 dark:fill-slate-400 text-[11px]">不可篡改的持久化審計日誌</text>
+
+              <rect x="590" y="260" width="242" height="54" rx="12" class="fill-white dark:fill-slate-900 stroke-slate-200 dark:stroke-slate-700" stroke-width="1.5" />
+              <text x="711" y="284" text-anchor="middle" class="fill-slate-800 dark:fill-slate-100 text-xs font-bold">✅ 獨立驗證 (Verification)</text>
+              <text x="711" y="302" text-anchor="middle" class="fill-slate-500 dark:fill-slate-400 text-[11px]">獨立審查者與確定性測試把關</text>
+
+              <!-- Final Rule Bar -->
+              <rect x="48" y="326" width="784" height="34" rx="10" class="fill-slate-900 dark:fill-slate-800" />
+              <text x="440" y="348" text-anchor="middle" class="fill-white text-xs font-bold">唯有經授權的人類工程師或正式發布系統，才能核准並上線修復程式。</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Interactive 5-Layer Stack Explorer + 11-Agent Audit -->
+      <div class="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- 5-Layer Stack Explorer (7 cols) -->
+        <div class="lg:col-span-7 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-sm flex flex-col justify-between">
+          <div>
+            <h3 class="text-lg font-bold mb-1">徹底撥開術語迷霧：互動式五層架構圖</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">點擊任一層級，檢視其心智模型與 2026 年代表案例</p>
+
+            <div id="layer-buttons" class="space-y-2">
+              <button data-layer="0" class="layer-btn w-full text-left px-4 py-3 rounded-xl border border-indigo-500 bg-indigo-50/70 dark:bg-indigo-950/50 flex items-center justify-between transition">
+                <span class="font-bold text-sm text-indigo-700 dark:text-indigo-300">1. 模型（Model）</span>
+                <span class="text-xs font-mono px-2 py-0.5 rounded bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300">CPU</span>
+              </button>
+              <button data-layer="1" class="layer-btn w-full text-left px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/50 flex items-center justify-between transition">
+                <span class="font-bold text-sm">2. 代理人（Agent）</span>
+                <span class="text-xs font-mono px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">執行中的程式</span>
+              </button>
+              <button data-layer="2" class="layer-btn w-full text-left px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/50 flex items-center justify-between transition">
+                <span class="font-bold text-sm">3. Harness（系統外殼）</span>
+                <span class="text-xs font-mono px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">作業系統 OS</span>
+              </button>
+              <button data-layer="3" class="layer-btn w-full text-left px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/50 flex items-center justify-between transition">
+                <span class="font-bold text-sm">4. 開發框架（Framework）</span>
+                <span class="text-xs font-mono px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">中介軟體</span>
+              </button>
+              <button data-layer="4" class="layer-btn w-full text-left px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/50 flex items-center justify-between transition">
+                <span class="font-bold text-sm">5. 協定與慣例（Protocols）</span>
+                <span class="text-xs font-mono px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">USB-C / LSP / 手冊</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Detail Panel -->
+          <div id="layer-detail" class="mt-4 p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+            <div class="flex items-center justify-between mb-1.5">
+              <span id="ld-title" class="font-bold text-sm text-indigo-700 dark:text-indigo-300">模型（Model）＝ CPU</span>
+              <span id="ld-tag" class="text-[11px] font-mono px-2 py-0.5 rounded bg-indigo-100 dark:bg-indigo-900/60 text-indigo-700 dark:text-indigo-300">核心推理層</span>
+            </div>
+            <p id="ld-desc" class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">透過訓練權重預測 Token、進行推理與規劃的神經網路，本身無法直接觸碰檔案系統或終端機。</p>
+            <div class="mt-2.5 pt-2.5 border-t border-slate-200 dark:border-slate-700 text-xs">
+              <span class="font-bold text-slate-500 dark:text-slate-400">2026 代表案例：</span>
+              <span id="ld-examples" class="text-slate-800 dark:text-slate-200 font-medium">Claude、GPT-6.3 Astra、Gemini、DeepSeek-V4、Qwen 3.8-Max、GLM-5</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 11-Coding-Agent Code Audit Infographic (5 cols) -->
+        <div class="lg:col-span-5 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-teal-50 dark:bg-teal-950/60 text-teal-700 dark:text-teal-300 text-[11px] font-bold mb-3">
+              Inclusive Brains & Wavestone AI Lab
+            </div>
+            <h3 class="text-lg font-bold">11 款主流程式代理人原始碼審計</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 mb-5">橫跨 400 萬行原始碼（Claude Code、Codex CLI、Gemini CLI、OpenHands、Pi、OpenCode 等）的真實工程現況：</p>
+
+            <div class="space-y-4">
+              <div>
+                <div class="flex justify-between text-xs font-bold mb-1">
+                  <span>採用 Skills（按需作業手冊）</span>
+                  <span class="font-mono text-teal-600 dark:text-teal-400">9 / 11 (82%)</span>
+                </div>
+                <div class="w-full h-2.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                  <div class="h-full bg-teal-500 rounded-full" style="width: 82%"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs font-bold mb-1">
+                  <span>採用 MCP（工具與資料協定）</span>
+                  <span class="font-mono text-indigo-600 dark:text-indigo-400">8 / 11 (73%)</span>
+                </div>
+                <div class="w-full h-2.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                  <div class="h-full bg-indigo-500 rounded-full" style="width: 73%"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs font-bold mb-1">
+                  <span>支援 ACP（編輯器通訊協定）</span>
+                  <span class="font-mono text-sky-600 dark:text-sky-400">6 / 11 (55%)</span>
+                </div>
+                <div class="w-full h-2.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                  <div class="h-full bg-sky-500 rounded-full" style="width: 55%"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs font-bold mb-1">
+                  <span>導入 LangChain / AutoGen 框架</span>
+                  <span class="font-mono text-rose-600 dark:text-rose-400">0 / 11 (0%)</span>
+                </div>
+                <div class="w-full h-2.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                  <div class="h-full bg-rose-500 rounded-full" style="width: 2%"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs font-bold mb-1">
+                  <span>使用向量嵌入（RAG）檢索程式碼</span>
+                  <span class="font-mono text-rose-600 dark:text-rose-400">0 / 11 (0%)</span>
+                </div>
+                <div class="w-full h-2.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                  <div class="h-full bg-rose-500 rounded-full" style="width: 2%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-5 p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+            <strong>關鍵洞察：</strong>全部 11 款都自行撰寫控制迴圈，且全數仰賴確定性詞法搜尋（<code class="font-mono">ripgrep</code>、Glob、Shell）。Harness 的本質就是系統工程。
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 Architectural Lenses -->
+      <div class="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="editorial-card rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+          <div class="text-xs font-bold text-indigo-600 dark:text-indigo-400 mb-1">視角 1 · Jediah Katz (Cursor → Grok Bot)</div>
+          <h4 class="font-bold text-base mb-2">兩大支柱：執行時期 vs. 上下文編排</h4>
+          <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed"><strong>執行時期（Runtime）</strong>負責沙盒、權限、持久化與防當機；<strong>上下文編排</strong>負責挑選模型、暴露工具、提示詞組裝與摘要壓縮。</p>
+        </div>
+        <div class="editorial-card rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+          <div class="text-xs font-bold text-teal-600 dark:text-teal-400 mb-1">視角 2 · Birgitta Böckeler (Martin Fowler)</div>
+          <h4 class="font-bold text-base mb-2">引導者 vs. 感測器</h4>
+          <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed"><strong>引導者（Guides）</strong>在行動前指路（<code class="font-mono">AGENTS.md</code>、Skills）；<strong>感測器（Sensors）</strong>在行動後把關（Linter、型別檢查、測試、獨立審查者）。</p>
+        </div>
+        <div class="editorial-card rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+          <div class="text-xs font-bold text-amber-600 dark:text-amber-400 mb-1">視角 3 · Anthropic Managed Agents</div>
+          <h4 class="font-bold text-base mb-2">大腦、雙手與工作階段</h4>
+          <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">徹底分離<strong>大腦</strong>（Claude 與 Harness）、<strong>雙手</strong>（用完即棄的沙盒工具）與<strong>工作階段</strong>（存在上下文視窗外的持久化事件日誌）。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 3: THE FOUR ACTS OF 2026 & INTERACTIVE CHARTS                 -->
+    <!-- ===================================================================== -->
+    <section id="sec-acts" class="py-12 border-t border-slate-200 dark:border-slate-800 scroll-mt-20">
+      <div class="mb-8">
+        <span class="text-xs font-bold uppercase tracking-wider text-teal-600 dark:text-teal-400">Part II · The Four Acts & Empirical Data</span>
+        <h2 class="text-2xl sm:text-3xl font-black mt-1">2026 年的四幕大戲與五大關鍵數據圖表</h2>
+        <p class="mt-2 text-sm sm:text-base text-slate-600 dark:text-slate-400 max-w-3xl">
+          從 2 月正名、8 月開源核彈、秋季權限與注意力瓶頸，到年底 LoRA 驅動程式問世——切換下方頁籤回顧四幕轉折，並透過 5 組互動圖表直擊實證數據。
+        </p>
+      </div>
+
+      <!-- 4-Act Story Tabs -->
+      <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-sm mb-8">
+        <div class="flex flex-wrap gap-2 border-b border-slate-200 dark:border-slate-800 pb-4 mb-5" id="act-tabs">
+          <button data-act="0" class="act-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 text-white transition">第一幕：冬春正名與 KV-Cache</button>
+          <button data-act="1" class="act-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">第二幕：8 月 DeepSeek 核彈</button>
+          <button data-act="2" class="act-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">第三幕：金流、權限與第 23 個收件匣</button>
+          <button data-act="3" class="act-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">第四幕：模型與 Harness 聯姻</button>
+        </div>
+
+        <div id="act-content" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Dynamically populated by JS -->
+        </div>
+      </div>
+
+      <!-- 5 Interactive Chart.js Dashboards -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+        <!-- Chart 1: NTU Singapore Benchmark Reversal -->
+        <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
+          <div class="flex items-start justify-between gap-3 mb-4">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">圖表 1 · NTU 新加坡 Terminal-Bench 4 (63 項任務)</span>
+              <h3 class="text-base sm:text-lg font-bold mt-0.5">同一任務，不同贏家：38 個百分點大逆轉</h3>
+            </div>
+            <button id="toggle-chart1" class="shrink-0 px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-bold text-slate-700 dark:text-slate-300 hover:bg-indigo-100 dark:hover:bg-indigo-900/50 transition">
+              切換折線圖
+            </button>
+          </div>
+          <div class="relative h-64 w-full">
+            <canvas id="chart-ntu"></canvas>
+          </div>
+          <p class="mt-3 text-xs text-slate-500 dark:text-slate-400">
+            在 OpenHands 中 Claude 領先 5 題（36 vs 31）；換成 Pi 後 GPT 反超 19 題（38 vs 19）；在 DeepSeek Harness 中則為 22 vs 33。
+          </p>
+        </div>
+
+        <!-- Chart 2: DeepPlanning Delivery vs Quality -->
+        <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
+          <div class="mb-4">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-teal-600 dark:text-teal-400">圖表 2 · DeepPlanning (48 項開發任務)</span>
+            <h3 class="text-base sm:text-lg font-bold mt-0.5">交付率 vs. 品質拆解：警惕「交差卻降質」陷阱</h3>
+          </div>
+          <div class="relative h-64 w-full">
+            <canvas id="chart-deepplanning"></canvas>
+          </div>
+          <p class="mt-3 text-xs text-slate-500 dark:text-slate-400">
+            <code class="font-mono">Qwen3.5-4B</code> 在測試集交付率從 55%→90%；但 <code class="font-mono">MiniCPM5-2B</code> 進化後交付率雖升（61%→71%），品質反降（0.173→0.156）。
+          </p>
+        </div>
+
+        <!-- Chart 3: DeepSeek Super-Agent -->
+        <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
+          <div class="mb-4">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">圖表 3 · DeepSeek Super-Agent (§7.1 實測)</span>
+            <h3 class="text-base sm:text-lg font-bold mt-0.5">更快的回應，更多的快取讀取</h3>
+          </div>
+          <div class="relative h-64 w-full">
+            <canvas id="chart-superagent"></canvas>
+          </div>
+          <div class="mt-3 flex flex-wrap gap-2 text-[11px] font-bold">
+            <span class="px-2.5 py-1 rounded-full bg-teal-50 dark:bg-teal-950/60 text-teal-700 dark:text-teal-300">p95 尾端延遲 -46% (-13.3 分鐘)</span>
+            <span class="px-2.5 py-1 rounded-full bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300">快取讀取 2.15× (23.2M Tokens)</span>
+          </div>
+        </div>
+
+        <!-- Chart 4: Hugging Face LoRA Adapters -->
+        <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
+          <div class="mb-4">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">圖表 4 · Hugging Face / Qwen3.8-27B (SWE-bench Pro 51 題)</span>
+            <h3 class="text-base sm:text-lg font-bold mt-0.5">小型 LoRA 適配器帶來的大躍進（關閉思考）</h3>
+          </div>
+          <div class="relative h-64 w-full">
+            <canvas id="chart-lora"></canvas>
+          </div>
+          <div class="mt-3 flex flex-wrap gap-2 text-[11px] font-bold">
+            <span class="px-2.5 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300">工具呼叫次數減少 53–72%</span>
+            <span class="px-2.5 py-1 rounded-full bg-teal-50 dark:bg-teal-950/60 text-teal-700 dark:text-teal-300">正交合併適配器：55.5% → 63.5%</span>
+          </div>
+        </div>
+
+        <!-- Chart 5: Self-Improvement Memory (Full width on lg) -->
+        <div class="lg:col-span-2 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">圖表 5 · SIM 自我改進記憶 (arXiv 2611.18856)</span>
+              <h3 class="text-base sm:text-lg font-bold mt-0.5">什麼能幫新模型快速追上？Gemini 3.8 Flash 承接 Claude Opus 5.5 的 Harness</h3>
+            </div>
+            <span class="text-xs font-bold px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 self-start">
+              帶完整歷程勝過重做 +1.77 分 · 勝過僅繼承 +11.33 分
+            </span>
+          </div>
+          <div class="relative h-56 w-full">
+            <canvas id="chart-sim"></canvas>
+          </div>
+          <p class="mt-3 text-xs text-slate-500 dark:text-slate-400">
+            直接交接成品 Harness 卻丟掉「當初為何修改的理由」，是最昂貴的錯誤。保留問題紀錄與修復歷程，才能讓新模型真正站在前人肩膀上。
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 4: PRACTICAL PLAYBOOK, DIAGNOSTIC WIZARD & 2026 LANDSCAPE     -->
+    <!-- ===================================================================== -->
+    <section id="sec-playbook" class="py-12 border-t border-slate-200 dark:border-slate-800 scroll-mt-20">
+      <div class="mb-8">
+        <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Part III · Practical Playbook</span>
+        <h2 class="text-2xl sm:text-3xl font-black mt-1">實戰診斷決策器、建置階梯與 2026 生態版圖</h2>
+        <p class="mt-2 text-sm sm:text-base text-slate-600 dark:text-slate-400 max-w-3xl">
+          當代理人在正式環境出錯時，別再往系統提示詞裡亂塞 50 行字了。使用下方互動式診斷工具快速定位病灶，並依循漸進式階梯打造高性價比系統。
+        </p>
+      </div>
+
+      <!-- Interactive 2026 Diagnostic Wizard -->
+      <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm mb-8">
+        <div class="flex items-center gap-2.5 mb-5">
+          <div class="w-9 h-9 rounded-xl bg-rose-500/15 text-rose-600 dark:text-rose-400 flex items-center justify-center">
+            <i data-lucide="stethoscope" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="text-lg font-bold">互動式 2026 故障診斷決策器</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">點選你在執行軌跡（Traces）中看到的失敗症狀，取得精準工程對策</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-6" id="diag-buttons">
+          <button data-diag="0" class="diag-btn text-left p-4 rounded-2xl border-2 border-indigo-600 bg-indigo-50/70 dark:bg-indigo-950/40 transition">
+            <div class="text-xs font-bold text-indigo-600 dark:text-indigo-400 mb-1">症狀 1 · 流程失敗</div>
+            <div class="font-bold text-sm">無窮迴圈、工具受阻、預算耗盡</div>
+          </button>
+          <button data-diag="1" class="diag-btn text-left p-4 rounded-2xl border border-slate-200 dark:border-slate-700 hover:border-indigo-400 transition">
+            <div class="text-xs font-bold text-teal-600 dark:text-teal-400 mb-1">症狀 2 · 內容失敗</div>
+            <div class="font-bold text-sm">順利跑完，但產出品質低落</div>
+          </button>
+          <button data-diag="2" class="diag-btn text-left p-4 rounded-2xl border border-slate-200 dark:border-slate-700 hover:border-indigo-400 transition">
+            <div class="text-xs font-bold text-amber-600 dark:text-amber-400 mb-1">症狀 3 · 隱性飄移</div>
+            <div class="font-bold text-sm">無視 AGENTS.md、寫寬鬆測試</div>
+          </button>
+          <button data-diag="3" class="diag-btn text-left p-4 rounded-2xl border border-slate-200 dark:border-slate-700 hover:border-indigo-400 transition">
+            <div class="text-xs font-bold text-rose-600 dark:text-rose-400 mb-1">症狀 4 · 升級後高帳單</div>
+            <div class="font-bold text-sm">新模型分數持平，費用仍高</div>
+          </button>
+        </div>
+
+        <div id="diag-result" class="grid grid-cols-1 md:grid-cols-3 gap-4 p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Progressive Build Ladder (6-step Accordion) -->
+      <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm mb-8">
+        <h3 class="text-lg sm:text-xl font-bold mb-1">漸進式建置階梯（別一上來就造太空船）</h3>
+        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mb-5">從最小工具與簡單迴圈起步，唯有為了解決親眼觀察到的失敗才增加複雜度：</p>
+
+        <div class="space-y-2.5" id="ladder-accordion">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- 2026 Global Harness Landscape Filter -->
+      <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm mb-8">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+          <div>
+            <h3 class="text-lg sm:text-xl font-bold">2026 全球 Harness 生態版圖</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">四大主流流派與代表系統篩選</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5" id="landscape-filters">
+            <button data-filter="all" class="land-filter px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white transition">全部</button>
+            <button data-filter="integrated" class="land-filter px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 transition">整合式</button>
+            <button data-filter="open" class="land-filter px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 transition">開放與模組化</button>
+            <button data-filter="minimal" class="land-filter px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 transition">極簡與研究</button>
+            <button data-filter="cloud" class="land-filter px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 transition">持久化雲端與 SDK</button>
+          </div>
+        </div>
+
+        <div id="landscape-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Build vs Buy vs Fork + 5-Axis Evaluation -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
+          <h3 class="text-lg font-bold mb-1">自建、採購，還是分支改寫？（2026 版）</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">選擇你的團隊角色，取得最佳策略建議</p>
+
+          <div class="flex flex-wrap gap-2 mb-4" id="persona-tabs">
+            <button data-persona="0" class="persona-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-teal-600 text-white transition">獨立開發者與小團隊</button>
+            <button data-persona="1" class="persona-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 transition">敏感跨日企業流程</button>
+            <button data-persona="2" class="persona-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 transition">開源與成本敏感團隊</button>
+          </div>
+
+          <div id="persona-box" class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
+          <h3 class="text-lg font-bold mb-1">誠實評估 Harness 的五大維度</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">固定模型比較 Harness；換第二個模型家族驗證泛化力</p>
+          <ul class="space-y-2.5 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
+            <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-indigo-500 shrink-0 mt-0.5"></i><span><strong>任務成功率</strong>：多次執行，每次僅變動單一變數。</span></li>
+            <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-rose-500 shrink-0 mt-0.5"></i><span><strong>總成本（含失敗與逾時）</strong>：失敗與逾時佔計分支出高達 64.5%。</span></li>
+            <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-amber-500 shrink-0 mt-0.5"></i><span><strong>尾端延遲（p95）</strong>：在並行中斷壓力下量測，別只看中位數。</span></li>
+            <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-teal-500 shrink-0 mt-0.5"></i><span><strong>安全與權限完整性</strong>：更換 Harness 可造成 10–46% 安全偏移。</span></li>
+            <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-sky-500 shrink-0 mt-0.5"></i><span><strong>人類注意力稅</strong>：一週內你得親自介入或收拾爛尾 PR 幾次？</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 5: 2027 & BEYOND + FIVE BOTTOM-LINE TAKEAWAYS                 -->
+    <!-- ===================================================================== -->
+    <section id="sec-future" class="py-12 border-t border-slate-200 dark:border-slate-800 scroll-mt-20">
+      <div class="mb-8">
+        <span class="text-xs font-bold uppercase tracking-wider text-teal-600 dark:text-teal-400">Part IV · 2027 & Beyond</span>
+        <h2 class="text-2xl sm:text-3xl font-black mt-1">2027 年趨勢展望與核心啟示</h2>
+        <p class="mt-2 text-sm sm:text-base text-slate-600 dark:text-slate-400 max-w-3xl">
+          如同 1964 年 IBM System/360 將「架構」與「實體實作」徹底解耦，2027 年的 AI 堆疊正走向軟硬分離、不可變安全核心與「程式語言即 Harness」的新時代。
+        </p>
+      </div>
+
+      <!-- Custom SVG: IBM System/360 Moment 3-Layer Diagram -->
+      <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm mb-8">
+        <h3 class="text-lg font-bold mb-1">AI 的 IBM System/360 時刻 — 軟硬分離三層架構圖</h3>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mb-5">耐用架構留在使用者手中，底層模型與驅動程式隨時可無痛升級</p>
+
+        <div class="w-full overflow-x-auto">
+          <svg viewBox="0 0 880 300" class="w-full min-w-[640px] h-auto">
+            <!-- Layer 1: Stable Architecture -->
+            <rect x="20" y="14" width="560" height="82" rx="16" class="fill-indigo-50 dark:fill-indigo-950/50 stroke-indigo-400 dark:stroke-indigo-700" stroke-width="2" />
+            <text x="44" y="42" class="fill-indigo-700 dark:fill-indigo-300 text-sm font-bold">1. 穩定架構層（使用者自有 Harness）</text>
+            <text x="44" y="64" class="fill-slate-600 dark:fill-slate-300 text-xs">跨年保留：不可變安全核心 (Sentinel / eBPF)、當機恢復、MCP 橋接、審計日誌與演變記憶</text>
+            <text x="44" y="82" class="fill-indigo-600 dark:fill-indigo-400 text-[11px] font-mono">IBM System/360 Contract — 組織智慧不綁死於單一模型廠</text>
+
+            <!-- Layer 2: Device Drivers -->
+            <rect x="20" y="114" width="560" height="72" rx="16" class="fill-amber-50 dark:fill-amber-950/40 stroke-amber-400 dark:stroke-amber-700" stroke-width="2" />
+            <text x="44" y="142" class="fill-amber-700 dark:fill-amber-300 text-sm font-bold">2. 驅動程式層（正交 LoRA 適配器 · ~320 MB）</text>
+            <text x="44" y="164" class="fill-slate-600 dark:fill-slate-300 text-xs">針對特定「基礎模型 × Harness」訓練，工具呼叫減 53–72%，可零額外訓練合併</text>
+
+            <!-- Layer 3: Swappable Implementation -->
+            <rect x="20" y="204" width="560" height="78" rx="16" class="fill-teal-50 dark:fill-teal-950/40 stroke-teal-400 dark:stroke-teal-700" stroke-width="2" />
+            <text x="44" y="232" class="fill-teal-700 dark:fill-teal-300 text-sm font-bold">3. 可替換實作層（開源與前沿基礎模型 CPU）</text>
+            <text x="44" y="254" class="fill-slate-600 dark:fill-slate-300 text-xs">Claude / GPT Astra / Gemini / DeepSeek / Qwen / GLM — 隨算力與性價比自由抽換</text>
+
+            <!-- Side Pillar: Language = Harness -->
+            <rect x="606" y="14" width="254" height="268" rx="16" class="fill-slate-900 dark:fill-slate-800 stroke-slate-700" stroke-width="2" />
+            <text x="733" y="48" text-anchor="middle" class="fill-teal-400 text-xs font-mono font-bold tracking-wider">NEW PARADIGM</text>
+            <text x="733" y="74" text-anchor="middle" class="fill-white text-base font-bold">程式語言 ＝ Harness</text>
+            <line x1="630" y1="92" x2="836" y2="92" stroke="#334155" stroke-width="1.5" />
+
+            <text x="630" y="122" class="fill-slate-200 text-xs font-bold">⚡ 極速型別檢查器</text>
+            <text x="630" y="140" class="fill-slate-400 text-[11px]">Go 版 TS、tsrs、ty 1.0 (24× 加速)</text>
+
+            <text x="630" y="176" class="fill-slate-200 text-xs font-bold">🦀 嚴格語言與低延遲</text>
+            <text x="630" y="194" class="fill-slate-400 text-[11px]">Rust (-70% CPU)、OxCaml、Rattle</text>
+
+            <text x="630" y="230" class="fill-slate-200 text-xs font-bold">🔬 確定性驗證與證明</text>
+            <text x="630" y="248" class="fill-slate-400 text-[11px]">Rocq 無當機證明、Bombadil 模擬</text>
+
+            <!-- Connectors -->
+            <path d="M 300 96 L 300 114" stroke="#64748B" stroke-width="2" stroke-dasharray="3 3" />
+            <path d="M 300 186 L 300 204" stroke="#64748B" stroke-width="2" stroke-dasharray="3 3" />
+            <path d="M 580 150 L 606 150" stroke="#0D9488" stroke-width="2" stroke-dasharray="4 3" />
+          </svg>
+        </div>
+      </div>
+
+      <!-- 4 Future Trend Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-10">
+        <div class="editorial-card rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+          <div class="text-xs font-mono font-bold text-indigo-600 dark:text-indigo-400 mb-1">TREND 01</div>
+          <h4 class="font-bold text-base mb-2">IBM System/360 時刻：架構與晶片分離</h4>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">企業不再將組織智慧鎖進單一實驗室的原生 App，而是以自有 Harness 作為長期架構，底層搭配可抽換模型與小型 LoRA 驅動程式。</p>
+        </div>
+        <div class="editorial-card rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+          <div class="text-xs font-mono font-bold text-rose-600 dark:text-rose-400 mb-1">TREND 02</div>
+          <h4 class="font-bold text-base mb-2">自我進化 Harness 遇上不可變安全核心</h4>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Harness 將內建「演變記憶」自動修剪過時規則並自造工具；但工作坊外的總電源開關（Sentinel、eBPF、代理憑證）永遠不可編輯。</p>
+        </div>
+        <div class="editorial-card rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+          <div class="text-xs font-mono font-bold text-teal-600 dark:text-teal-400 mb-1">TREND 03</div>
+          <h4 class="font-bold text-base mb-2">你的程式語言，現在本身就是 Harness</h4>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">代理人沒有「語言怪異度預算」，不在乎語法多嚴格。可靠性正從 Markdown 提示詞撤出，轉進極速型別檢查、Lint 與形式驗證。</p>
+        </div>
+        <div class="editorial-card rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+          <div class="text-xs font-mono font-bold text-amber-600 dark:text-amber-400 mb-1">TREND 04</div>
+          <h4 class="font-bold text-base mb-2">超越寫程式：科學、營運與「安靜軟體」</h4>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">寫程式只是健身房。Harness 正外溢至科學探索、深度研究（DeerFlow）與內部營運——用 MCP 接一次線，往後零模型呼叫自動執行。</p>
+        </div>
+      </div>
+
+      <!-- Five Bottom-Line Takeaways -->
+      <div class="rounded-3xl bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white p-6 sm:p-10 shadow-lg mb-8">
+        <div class="text-xs font-mono uppercase tracking-widest text-teal-400 mb-2">THE BOTTOM LINE</div>
+        <h3 class="text-2xl sm:text-3xl font-black mb-6">2026 年最值得記住的五件事</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
+          <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
+            <div class="text-lg font-mono font-bold text-indigo-400 mb-1">01</div>
+            <div class="font-bold text-sm mb-1.5">Harness 是作業系統</div>
+            <p class="text-xs text-slate-300 leading-relaxed">就算刪掉 80% 舊提示詞，你依然需要持久化狀態、權限控管與獨立驗證。</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
+            <div class="text-lg font-mono font-bold text-teal-400 mb-1">02</div>
+            <div class="font-bold text-sm mb-1.5">別在真空中評測模型</div>
+            <p class="text-xs text-slate-300 leading-relaxed">每次跑分都是「模型 × Harness」，足以翻轉 38 分、成本差 5 倍、安全偏移 46%。</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
+            <div class="text-lg font-mono font-bold text-amber-400 mb-1">03</div>
+            <div class="font-bold text-sm mb-1.5">開源與 LoRA 驅動崛起</div>
+            <p class="text-xs text-slate-300 leading-relaxed">DeepSeek 開源外掛執行環境，320 MB 正交 LoRA 成為可熱插拔的驅動程式。</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
+            <div class="text-lg font-mono font-bold text-rose-400 mb-1">04</div>
+            <div class="font-bold text-sm mb-1.5">萬物皆外掛，權限除外</div>
+            <p class="text-xs text-slate-300 leading-relaxed">工作坊內給代理人的自主權越高，工作坊外的隔離牆就必須築得越堅硬。</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
+            <div class="text-lg font-mono font-bold text-sky-400 mb-1">05</div>
+            <div class="font-bold text-sm mb-1.5">人類注意力是最終基準</div>
+            <p class="text-xs text-slate-300 leading-relaxed">用 23 個收件匣與未審完的粗劣產出淹沒你，那就不叫槓桿。</p>
+          </div>
+        </div>
+        <div class="mt-6 pt-6 border-t border-white/10 text-sm sm:text-base text-slate-200 italic">
+          「2024 問哪個模型最聰明；2025 問該給什麼上下文；2026 我們終於看清核心問題：我們正在模型周圍建構一個什麼樣的世界——由誰擁有、由誰執法，以及它能否安安靜靜地把工作穩妥送過終點線？」
+        </div>
+      </div>
+
+      <!-- Collapsible References Drawer -->
+      <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm">
+        <button id="ref-toggle" class="w-full px-6 py-4 flex items-center justify-between text-left hover:bg-slate-50 dark:hover:bg-slate-800/50 transition">
+          <div class="flex items-center gap-2.5">
+            <i data-lucide="book-open" class="w-4 h-4 text-indigo-600 dark:text-indigo-400"></i>
+            <span class="font-bold text-sm sm:text-base">2026 必讀文獻與原始出處（點擊展開）</span>
+          </div>
+          <i id="ref-chevron" data-lucide="chevron-down" class="w-4 h-4 text-slate-500 transition-transform duration-200"></i>
+        </button>
+        <div id="ref-drawer" class="hidden px-6 pb-6 pt-2 border-t border-slate-200 dark:border-slate-800 grid grid-cols-1 md:grid-cols-2 gap-6 text-xs text-slate-600 dark:text-slate-400">
+          <div>
+            <h5 class="font-bold text-slate-900 dark:text-white mb-2">基礎理論與架構</h5>
+            <ul class="space-y-1.5 list-disc pl-4">
+              <li>Mitchell Hashimoto — <em>My AI Adoption Journey</em> (2026/02)</li>
+              <li>Ryan Lopopolo (OpenAI) — <em>Harness Engineering: Leveraging Codex in an Agent-First World</em></li>
+              <li>Anthropic — <em>Effective Harnesses for Long-Running Agents</em> &amp; <em>Scaling Managed Agents</em></li>
+              <li>Birgitta Böckeler — <em>Harness Engineering</em> (MartinFowler.com)</li>
+              <li>Paul Barbaste 等人 — <em>Anatomy, Architecture, and Evolution of Coding Agents</em> (arXiv:2609.00006)</li>
+              <li>DeepSeek Harness (dsh, MIT) &amp; Yifan Shi 等人 — <em>Spatiotemporal Composability</em> (arXiv:2608.25512)</li>
+            </ul>
+          </div>
+          <div>
+            <h5 class="font-bold text-slate-900 dark:text-white mb-2">基準測試、LoRA 驅動與自我進化</h5>
+            <ul class="space-y-1.5 list-disc pl-4">
+              <li>Yixuan Li 等人 — <em>Model-Harness Interactions across Agent Tasks</em> (arXiv:2610.00917)</li>
+              <li>Melissa Z. Pan 等人 — <em>HarnessTax</em> (arXiv:2612.05657) &amp; Microsoft Research — <em>Freehand</em></li>
+              <li>Hugging Face — <em>Introducing Harness Adapters</em> (2026/11)</li>
+              <li>Yuan Tian 等人 — <em>Harness Evolution Hits a Ceiling</em> (arXiv:2610.11655)</li>
+              <li>Xin Yu 等人 — <em>Self-Improvement Memory (SIM)</em> (arXiv:2611.18856)</li>
+              <li>Zhengxin Zhang 等人 — <em>Rethinking Verification in Agent Harnesses</em> (arXiv:2610.34577)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-slate-200 dark:border-slate-800 py-8 text-center text-xs text-slate-500 dark:text-slate-400">
+    <p>改寫自 Turing Post《Your Ultimate Guide to AI Agent Harnesses / State of Harness 2026》（作者 Ksenia Se）</p>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- INTERACTIVE JAVASCRIPT LOGIC                                          -->
+  <!-- ===================================================================== -->
+  <script>
+    // Initialize Lucide icons
+    lucide.createIcons();
+
+    // -----------------------------------------------------------------------
+    // 1. Reading Progress Bar & Active Nav Highlighting
+    // -----------------------------------------------------------------------
+    const progressBar = document.getElementById('reading-progress');
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      progressBar.style.width = `${Math.min(100, Math.max(0, pct))}%`;
+    });
+
+    const navLinks = document.querySelectorAll('.nav-link');
+    const sections = document.querySelectorAll('section[id]');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          navLinks.forEach(l => l.classList.remove('active'));
+          const active = document.querySelector(`.nav-link[data-section="${entry.target.id}"]`);
+          if (active) active.classList.add('active');
+        }
+      });
+    }, { rootMargin: '-25% 0px -65% 0px' });
+    sections.forEach(sec => observer.observe(sec));
+
+    // -----------------------------------------------------------------------
+    // 2. Interactive SVG Simulator: Who gets to ship the fix?
+    // -----------------------------------------------------------------------
+    const simSteps = [
+      { badge: 'STEP 0', desc: '準備就緒：網站回應變慢。點擊「逐步模擬除錯流程」觀察 Model、Harness 與外部安全邊界的協作。', btn: '逐步模擬除錯流程 (1/4)' },
+      { badge: 'STEP 1', desc: '模型（CPU）分析問題，不憑空猜測，而是發出工具請求：「執行 Bash 查看日誌與慢速 SQL 測試」。', btn: '下一步：Harness 執行 (2/4)' },
+      { badge: 'STEP 2', desc: 'Harness（OS）檢查權限，於隔離沙盒內執行真實指令，並擷取終端機輸出。', btn: '下一步：回傳與迴圈 (3/4)' },
+      { badge: 'STEP 3', desc: 'Harness 將「測試通過」結果附加回上下文，繼續 while(true) 迴圈直到模型完成修補程式。', btn: '下一步：外部邊界驗證 (4/4)' },
+      { badge: 'STEP 4', desc: '修補完成！但部署權限、審計日誌與獨立驗證皆位於「代理人控制範圍之外」，唯有授權人員或發布系統可核准上線。', btn: '重新開始模擬' }
+    ];
+    let currentSimStep = 0;
+
+    function renderSimStep(step) {
+      const s = simSteps[step];
+      document.getElementById('sim-badge').textContent = s.badge;
+      document.getElementById('sim-desc').textContent = s.desc;
+      document.getElementById('sim-btn-text').textContent = s.btn;
+
+      const pathReq = document.getElementById('path-req');
+      const pathRes = document.getElementById('path-res');
+      const pathGate = document.getElementById('path-gate');
+      const nodeModel = document.getElementById('node-model');
+      const nodeHarness = document.getElementById('node-harness');
+      const nodeOutside = document.getElementById('node-outside');
+
+      [pathReq, pathRes, pathGate].forEach(p => {
+        p.setAttribute('opacity', '0.25');
+        p.classList.remove('animate-dash');
+      });
+      [nodeModel, nodeHarness, nodeOutside].forEach(n => n.style.opacity = step === 0 ? '1' : '0.45');
+
+      if (step === 1) {
+        nodeModel.style.opacity = '1';
+        pathReq.setAttribute('opacity', '1');
+        pathReq.classList.add('animate-dash');
+      } else if (step === 2) {
+        nodeHarness.style.opacity = '1';
+        pathReq.setAttribute('opacity', '0.8');
+      } else if (step === 3) {
+        nodeModel.style.opacity = '1';
+        nodeHarness.style.opacity = '1';
+        pathRes.setAttribute('opacity', '1');
+        pathRes.classList.add('animate-dash');
+      } else if (step === 4) {
+        nodeOutside.style.opacity = '1';
+        pathGate.setAttribute('opacity', '1');
+        pathGate.classList.add('animate-dash');
+      }
+    }
+
+    document.getElementById('sim-step-btn').addEventListener('click', () => {
+      currentSimStep = (currentSimStep + 1) % simSteps.length;
+      renderSimStep(currentSimStep);
+    });
+    document.getElementById('sim-reset-btn').addEventListener('click', () => {
+      currentSimStep = 0;
+      renderSimStep(0);
+    });
+
+    // -----------------------------------------------------------------------
+    // 3. Interactive 5-Layer Stack Explorer
+    // -----------------------------------------------------------------------
+    const layerData = [
+      { title: '模型（Model）＝ CPU', tag: '核心推理層', desc: '透過訓練權重預測 Token、進行推理與規劃的神經網路，本身無法直接觸碰檔案系統或終端機。', examples: 'Claude、GPT-6.3 Astra、Gemini、DeepSeek-V4、Qwen 3.8-Max、GLM-5' },
+      { title: '代理人（Agent）＝ 執行中的程式', tag: '目標執行體', desc: '在真實環境中採取多步驟行動以達成目標的運行中系統（Model + Harness）。', examples: '找出網站慢速 SQL 查詢、進行修復並驗證回應時間的除錯工作階段' },
+      { title: 'Harness ＝ 作業系統（OS）', tag: '系統控制外殼', desc: '包覆在模型外圍的執行期軟體，負責管理迴圈、組裝上下文、呼叫工具、控制沙盒、管理權限、恢復狀態與驗證結果。', examples: 'Claude Code、Codex CLI、DeepSeek Harness (dsh)、OpenCode、Pi、Meta Muse、Claude Managed Agents' },
+      { title: '開發框架（Framework）＝ 中介軟體', tag: '選用元件庫', desc: '開發者可用於（也可不用於）建構 Harness 的函式庫與編排工具，提供持久化工作流與可觀測性。', examples: 'LangChain / LangGraph、Mastra、AWS Strands Agents、Google ADK' },
+      { title: '協定與慣例 ＝ USB-C / LSP / 手冊', tag: '標準化介面', desc: '讓 Harness 不必撰寫客製化黏合程式碼，即可連接工具、與編輯器溝通並按需載入作業手冊。', examples: 'MCP（工具與資料）、ACP（編輯器通訊）、AGENTS.md（專案目錄）、SKILL.md（按需攻略）' }
+    ];
+
+    document.querySelectorAll('.layer-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.dataset.layer);
+        document.querySelectorAll('.layer-btn').forEach(b => {
+          b.className = 'layer-btn w-full text-left px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/50 flex items-center justify-between transition';
+        });
+        btn.className = 'layer-btn w-full text-left px-4 py-3 rounded-xl border border-indigo-500 bg-indigo-50/70 dark:bg-indigo-950/50 flex items-center justify-between transition';
+
+        const d = layerData[idx];
+        document.getElementById('ld-title').textContent = d.title;
+        document.getElementById('ld-tag').textContent = d.tag;
+        document.getElementById('ld-desc').textContent = d.desc;
+        document.getElementById('ld-examples').textContent = d.examples;
+      });
+    });
+
+    // -----------------------------------------------------------------------
+    // 4. Four Acts of 2026 Interactive Story Tabs
+    // -----------------------------------------------------------------------
+    const actsData = [
+      {
+        title: '第一幕（冬末至春季）：為學科正名，摸清「Harness 物理學」',
+        points: [
+          '<strong>2 月正名</strong>：Mitchell Hashimoto 提出「Engineer the Harness」；OpenAI Ryan Lopopolo 帶領團隊以零行人類手寫程式碼交付百萬行專案，並將 <code class="font-mono">AGENTS.md</code> 精簡為約 100 行目錄。',
+          '<strong>KV-Cache 物理學</strong>：Manus 季逸超點出 KV-Cache 命中率是正式環境最重要指標；OpenAI Codex 嚴守只附加（Append-only）前綴與固定工具排序以節省重複計算。',
+          '<strong>小模型反殺大模型</strong>：DeepMind AutoHarness 讓 Gemini 2.5 Flash 以 56.3% 勝率擊敗 2.5 Pro；Meta-Harness 讓 Claude Haiku 4.5 在 Terminal-Bench 2 拿下同組第一。'
+        ],
+        quote: '「如果只能選一個指標，我認為 KV-cache 命中率是正式環境 AI 代理人最重要的一項指標。它直接決定了延遲與成本。」',
+        author: '— 季逸超（Yichao "Peak" Ji），Manus 共同創辦人',
+        extra: ''
+      },
+      {
+        title: '第二幕（8 月）：DeepSeek 向 Harness 護城河投下核彈',
+        points: [
+          '<strong>MIT 開源震撼彈</strong>：在矽谷為程式代理人開出 24–30 億美元天價之際，DeepSeek 全面開源 <code class="font-mono">dsh</code>，GitHub 星數迅速逼近 30 萬顆。',
+          '<strong>萬物皆外掛（Cordis 執行環境）</strong>：源自開源聊天機器人框架 Koishi，歷經四年社群實戰洗禮。模型不再是核心太陽，而是可替換的服務之一。',
+          '<strong>Creator 模式與時空可組合性</strong>：代理人可在任務途中自行撰寫臨時外掛、載入執行並透過「時間／空間可組合性」乾淨卸載，不留殘餘狀態。'
+        ],
+        quote: '「如果這一切成真，我們終將把萬物的成本壓低到等同於能源的成本。」',
+        author: '— Sholto Douglas，2026 年 8 月',
+        extra: ''
+      },
+      {
+        title: '第三幕（8–11 月）：金流大戰、權限防線與「第 23 個收件匣」',
+        points: [
+          '<strong>通路與算力採購</strong>：Stripe 傳以逾 80 億美元收購 OpenRouter；OpenCode 推出 Zen 與 Go 方案直購 GPU 算力，模型選單背後已成算力採購戰場。',
+          '<strong>Meta Muse 安全反制</strong>：落實最小權限與完整仲介，提出「萬物皆外掛，除了權限」。',
+          '<strong>注意力瓶頸與 Super-agent</strong>：人類同時僅能追蹤 3–5 個代理人。DeepSeek 分離路由器與工作器，搭配 5 秒背景化與預設靜音，將 p95 延遲大砍 46%。'
+        ],
+        quote: '「判斷電腦是否真能幫助人類的準則，在於它是否『聽得多、想得多，說得少』。」',
+        author: '— Herbert Simon（1971），2026 代理人設計金律',
+        extra: `
+          <div class="mt-4 pt-4 border-t border-slate-200 dark:border-slate-700">
+            <div class="text-xs font-bold text-rose-600 dark:text-rose-400 mb-2">🛡️ Meta Muse 四層防禦架構</div>
+            <div class="grid grid-cols-2 gap-2 text-[11px]">
+              <div class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800"><strong>1. Sentinel 外部引擎</strong><br/>運行於容器外，不可改寫</div>
+              <div class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800"><strong>2. 代理憑證</strong><br/>能用密碼卻拿不到真金鑰</div>
+              <div class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800"><strong>3. eBPF 污染追蹤</strong><br/>讀過私密資料連網須審批</div>
+              <div class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800"><strong>4. OTP／重設過濾</strong><br/>模型看到信前先剝除敏感連結</div>
+            </div>
+          </div>`
+      },
+      {
+        title: '第四幕（11–12 月）：模型沒有吞噬 Harness，而是與之聯姻',
+        points: [
+          '<strong>極簡主義的勝利</strong>：UC Berkeley <em>HarnessTax</em> 顯示 Pi（僅 4 工具）在所有基準穩居性價比前緣；微軟 Freehand 在 11 項前沿模型設定全數擊敗原廠 Harness（成本低 45%）。',
+          '<strong>深度耦合的真相</strong>：反轉觀察欄位順序可讓準確率從 85% 暴跌至 19.2%；同一模型跨 22 款 Harness 成本差距達 1.8–5 倍。',
+          '<strong>LoRA 驅動程式問世</strong>：Hugging Face 為 Pi、OpenCode、Hermes 訓練約 319 MB 的專屬 LoRA，SWE-bench Pro 最高暴增 +25.5%，且三者近乎正交可直接合併。'
+        ],
+        quote: '「LLM 是專門為了在特定 Harness 與特定工具中運作而微調出來的。這就有點像指望 CPU 或 GPU 去吸收作業系統一樣。」',
+        author: '— Sebastian Raschka，2026 年 11 月 20 日',
+        extra: ''
+      }
+    ];
+
+    function renderAct(idx) {
+      const a = actsData[idx];
+      document.getElementById('act-content').innerHTML = `
+        <div class="lg:col-span-7 space-y-3">
+          <h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">${a.title}</h3>
+          <ul class="space-y-2.5 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+            ${a.points.map(p => `<li class="flex items-start gap-2"><span class="text-indigo-500 font-bold mt-0.5">▸</span><span>${p}</span></li>`).join('')}
+          </ul>
+          ${a.extra}
+        </div>
+        <div class="lg:col-span-5 p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border-l-4 border-indigo-500">
+          <p class="text-sm sm:text-base font-medium text-slate-800 dark:text-slate-100 leading-relaxed">${a.quote}</p>
+          <div class="mt-3 text-xs font-bold text-slate-500 dark:text-slate-400">${a.author}</div>
+        </div>
+      `;
+    }
+
+    document.querySelectorAll('.act-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.act-tab').forEach(b => {
+          b.className = 'act-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition';
+        });
+        btn.className = 'act-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 text-white transition';
+        renderAct(Number(btn.dataset.act));
+      });
+    });
+    renderAct(0);
+
+    // -----------------------------------------------------------------------
+    // 5. Diagnostic Wizard
+    // -----------------------------------------------------------------------
+    const diagData = [
+      { check: '是否缺少必要工具？或是某條權限規則其實「正確地」擋下了動作？', action: '修復 Harness（補齊工具、修正沙盒或邊界條件）。', proof: '在 DeepPlanning 上，進化 Harness 讓 Qwen3.5-4B 測試集交付率從 55% → 90%。' },
+      { check: '模型有看到正確資訊嗎？它學會如何使用這個介面與工具格式了嗎？', action: '比較不同模型，或針對該 Harness 訓練專屬 LoRA 適配器。', proof: '在 DeepPlanning 上，為 Qwen3.5-9B 加裝 LoRA 將內容失敗率從 1/4 降至 1/20。' },
+      { check: '這些規則是不是僅具「建議性質」？現有測試真的能抓出你在意的錯誤嗎？', action: '將規則移入強制執行的感測器：編譯器檢查、Lint 規則、確定性模擬或獨立審查者。', proof: 'AGENTS.md 在長上下文容易被忽略；編譯器與 Lint 則百分之百讓建置失敗。' },
+      { check: '尋找過時指令、臃腫的工具定義、KV-Cache 前綴未命中與多餘往返輪次。', action: '執行「刪減消融實驗」：標記權宜規則對應的模型版本，逐一移除重測（保留獨立權限檢查）。', proof: 'Claude Code 刪 80% 提示詞、Cursor 刪 66%，大幅降低無效 Token 消耗。' }
+    ];
+
+    function renderDiag(idx) {
+      const d = diagData[idx];
+      document.getElementById('diag-result').innerHTML = `
+        <div>
+          <div class="text-xs font-bold text-slate-500 dark:text-slate-400 mb-1">1. 優先檢查項目</div>
+          <p class="text-sm text-slate-800 dark:text-slate-200 leading-relaxed">${d.check}</p>
+        </div>
+        <div>
+          <div class="text-xs font-bold text-indigo-600 dark:text-indigo-400 mb-1">2. 建議採取對策</div>
+          <p class="text-sm font-bold text-slate-900 dark:text-white leading-relaxed">${d.action}</p>
+        </div>
+        <div>
+          <div class="text-xs font-bold text-teal-600 dark:text-teal-400 mb-1">3. 2026 實證數據</div>
+          <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">${d.proof}</p>
+        </div>
+      `;
+    }
+
+    document.querySelectorAll('.diag-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.diag-btn').forEach(b => {
+          b.className = 'diag-btn text-left p-4 rounded-2xl border border-slate-200 dark:border-slate-700 hover:border-indigo-400 transition';
+        });
+        btn.className = 'diag-btn text-left p-4 rounded-2xl border-2 border-indigo-600 bg-indigo-50/70 dark:bg-indigo-950/40 transition';
+        renderDiag(Number(btn.dataset.diag));
+      });
+    });
+    renderDiag(0);
+
+    // -----------------------------------------------------------------------
+    // 6. Progressive Build Ladder Accordion
+    // -----------------------------------------------------------------------
+    const ladderSteps = [
+      { num: '01', title: '上下文與 KV-Cache 整潔度', desc: '費用暴漲先查提示詞前綴是否一直變動。將 AGENTS.md 縮減為精簡地圖，專門規範移入按需載入的 SKILL.md，並嚴防粗糙摘要扭曲事實。' },
+      { num: '02', title: '嚴格區分：狀態 ≠ 上下文 ≠ 記憶', desc: '上下文是單次推論輸入；持久化狀態是存在 SQLite 或沙盒外、跨當機存活的進度；記憶則是跨任務傳承的已驗證程序與標記過的失敗嘗試。' },
+      { num: '03', title: '事件驅動與 5 秒非同步背景化', desc: '跨日任務不該空燒 72 小時 Token。持久化狀態後休眠等待 Webhook 或人工審批（零 Token 成本）；長指令 5 秒轉背景，隨時可介入轉向。' },
+      { num: '04', title: '權限必須置於盒外', desc: '將「模型覺得合理」與「系統授權執行」徹底切割。審批鉤子、代理憑證與任務授權邊界全數置於代理人無法編輯的容器之外。' },
+      { num: '05', title: '用獨立審查者取代盲目重試', desc: '阿里巴巴與康乃爾研究證實：獨立審查者（Critic）具最佳性價比，在 Terminal-Bench 2.1 提升 +5.9 至 +9.5%，成本僅增 1.13–1.25 倍。' },
+      { num: '06', title: '最後才考慮多代理人委派', desc: '別為了潮流搞蜂群。UC Berkeley 實測 Codex 開啟子代理人讓成本暴增 3.0 倍卻無成功率提升。永遠先跑贏單一工作階段基線再說。' }
+    ];
+
+    const ladderEl = document.getElementById('ladder-accordion');
+    ladderSteps.forEach((st, i) => {
+      const item = document.createElement('div');
+      item.className = 'rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden';
+      item.innerHTML = `
+        <button class="ladder-toggle w-full px-4 py-3.5 flex items-center justify-between text-left hover:bg-slate-50 dark:hover:bg-slate-800/50 transition">
+          <div class="flex items-center gap-3">
+            <span class="font-mono text-xs font-bold px-2 py-0.5 rounded bg-indigo-100 dark:bg-indigo-900/60 text-indigo-700 dark:text-indigo-300">${st.num}</span>
+            <span class="font-bold text-sm">${st.title}</span>
+          </div>
+          <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 transition-transform duration-200 ${i === 0 ? 'rotate-180' : ''}"></i>
+        </button>
+        <div class="ladder-body ${i === 0 ? '' : 'hidden'} px-4 pb-4 pt-1 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed bg-slate-50/60 dark:bg-slate-800/30">
+          ${st.desc}
+        </div>
+      `;
+      ladderEl.appendChild(item);
+    });
+    lucide.createIcons();
+
+    document.querySelectorAll('.ladder-toggle').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const body = btn.nextElementSibling;
+        const icon = btn.querySelector('svg');
+        body.classList.toggle('hidden');
+        icon.classList.toggle('rotate-180');
+      });
+    });
+
+    // -----------------------------------------------------------------------
+    // 7. 2026 Landscape Filter
+    // -----------------------------------------------------------------------
+    const landscapeItems = [
+      { cat: 'integrated', name: '整合式程式開發與個人代理人', badge: '整合式', color: 'indigo', systems: 'Claude Code、Codex、Gemini CLI、Cursor、Grok Bot、Meta Muse', bet: '將模型、工具與工作流緊密整合（部分支援多供應商）。', tradeoff: '開箱體驗最精緻；須確認哪些模型、設定與歷史紀錄能自由帶走。' },
+      { cat: 'open', name: '開放與模組化', badge: '開放與模組化', color: 'teal', systems: 'DeepSeek Harness (dsh)、OpenCode、Pi、Hermes Agent、OpenHands、Qwen Code、DeerFlow', bet: '自由挑選模型、掌控執行層、隨意擴充外掛工具。', tradeoff: '最高客製化與議價槓桿；但同一模型在不同 Harness 表現可能天差地別。' },
+      { cat: 'minimal', name: '極簡與研究導向', badge: '極簡與研究', color: 'amber', systems: '微軟 Freehand、Apple & EPFL 單一工作階段基線、The Focus AI 25 行代理人、NVIDIA NOOA', bet: '剝除冗長指令與專用工具，只留裸 Shell 與資源儀表，或強型別 Python 介面。', tradeoff: '極適合揭露系統臃腫處；Freehand 優勢高度仰賴前沿模型。' },
+      { cat: 'cloud', name: '持久化雲端與 SDK', badge: '雲端與 SDK', color: 'rose', systems: 'Anthropic Managed Agents、Cloudflare Agents SDK、LangGraph、Mastra、AWS Strands、Google ADK、Modal', bet: '提供託管執行、持久化狀態、任務編排與隔離運算的模組化元件。', tradeoff: '跨日正式環境必備；須檢視重啟存活狀態、審批機制與審計日誌位置。' }
+    ];
+
+    function renderLandscape(filter) {
+      const grid = document.getElementById('landscape-grid');
+      const filtered = filter === 'all' ? landscapeItems : landscapeItems.filter(i => i.cat === filter);
+      grid.innerHTML = filtered.map(i => `
+        <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 p-5">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <h4 class="font-bold text-base">${i.name}</h4>
+            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">${i.badge}</span>
+          </div>
+          <div class="text-xs font-mono text-indigo-600 dark:text-indigo-400 font-semibold mb-2.5">${i.systems}</div>
+          <p class="text-xs text-slate-600 dark:text-slate-300 mb-1.5"><strong>核心賭注：</strong>${i.bet}</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400"><strong>適用與權衡：</strong>${i.tradeoff}</p>
+        </div>
+      `).join('');
+    }
+
+    document.querySelectorAll('.land-filter').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.land-filter').forEach(b => {
+          b.className = 'land-filter px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 transition';
+        });
+        btn.className = 'land-filter px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white transition';
+        renderLandscape(btn.dataset.filter);
+      });
+    });
+    renderLandscape('all');
+
+    // -----------------------------------------------------------------------
+    // 8. Build vs Buy vs Fork Persona Selector
+    // -----------------------------------------------------------------------
+    const personaTexts = [
+      '<strong>建議：採購整合型或輕量開源</strong>（Claude Code、Codex Persistent Mode、Cursor 或 Pi、OpenCode、dsh）。關鍵原則：務必將專案知識、規格、測試與 MCP 伺服器以可攜格式保存在自己的 Git 儲存庫中，讓智慧資產比任何單一供應商更長命。',
+      '<strong>建議：在雲端基礎元件上自建持久化 Harness</strong>（Anthropic Managed Agents、Cloudflare Agents SDK、LangGraph / Mastra、Modal 沙盒），搭配硬性外部 IAM、代理憑證伺服器與只附加審計日誌——千萬別把合規要求埋在黑箱般的模型權重裡。',
+      '<strong>建議：分支改寫模組化開源 Harness</strong>（dsh、Pi、OpenHands、OpenCode），嚴格落實 KV-cache 前綴整潔度，並在真實工作負載上評估 Harness 專屬 LoRA 適配器的訓練與推論總成本——且務必把失敗執行的帳也算進去。'
+    ];
+    function renderPersona(idx) {
+      document.getElementById('persona-box').innerHTML = personaTexts[idx];
+    }
+    document.querySelectorAll('.persona-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.persona-btn').forEach(b => {
+          b.className = 'persona-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 transition';
+        });
+        btn.className = 'persona-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-teal-600 text-white transition';
+        renderPersona(Number(btn.dataset.persona));
+      });
+    });
+    renderPersona(0);
+
+    // References Drawer Toggle
+    document.getElementById('ref-toggle').addEventListener('click', () => {
+      document.getElementById('ref-drawer').classList.toggle('hidden');
+      document.getElementById('ref-chevron').classList.toggle('rotate-180');
+    });
+
+    // -----------------------------------------------------------------------
+    // 9. Chart.js Instances & Dynamic Dark Mode Sync
+    // -----------------------------------------------------------------------
+    let charts = {};
+    let chart1Type = 'bar';
+
+    function getThemeColors() {
+      const isDark = document.documentElement.classList.contains('dark');
+      return {
+        text: isDark ? '#CBD5E1' : '#334155',
+        grid: isDark ? 'rgba(148, 163, 184, 0.12)' : 'rgba(15, 23, 42, 0.07)',
+      };
+    }
+
+    function initCharts() {
+      const tc = getThemeColors();
+      Chart.defaults.font.family = '"Noto Sans TC", sans-serif';
+      Chart.defaults.color = tc.text;
+
+      // Destroy existing if re-rendering
+      Object.values(charts).forEach(c => c && c.destroy());
+
+      // Chart 1: NTU Singapore Benchmark Reversal
+      charts.ntu = new Chart(document.getElementById('chart-ntu'), {
+        type: chart1Type,
+        data: {
+          labels: ['OpenHands', 'Pi', 'DeepSeek Harness'],
+          datasets: [
+            {
+              label: 'Claude Opus 5（解決題數）',
+              data: [36, 19, 22],
+              backgroundColor: 'rgba(79, 70, 229, 0.85)',
+              borderColor: '#4F46E5',
+              borderWidth: 2,
+              borderRadius: 6,
+              tension: 0.25
+            },
+            {
+              label: 'GPT-6 Astra（解決題數）',
+              data: [31, 38, 33],
+              backgroundColor: 'rgba(13, 148, 136, 0.85)',
+              borderColor: '#0D9488',
+              borderWidth: 2,
+              borderRadius: 6,
+              tension: 0.25
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { position: 'bottom' } },
+          scales: {
+            y: { beginAtZero: true, max: 45, grid: { color: tc.grid }, title: { display: true, text: '解決任務數（共 63 題）' } },
+            x: { grid: { display: false } }
+          }
+        }
+      });
+
+      // Chart 2: DeepPlanning Delivery vs Quality
+      charts.dp = new Chart(document.getElementById('chart-deepplanning'), {
+        type: 'bar',
+        data: {
+          labels: ['Qwen-4B\nSeed', 'Qwen-4B\nEvolved', 'Qwen-9B\nSeed', 'Qwen-9B\nEvolved', 'MiniCPM-2B\n官方', 'MiniCPM-2B\nSeed', 'MiniCPM-2B\nEvolved'],
+          datasets: [
+            {
+              type: 'bar',
+              label: '交付率 (%)',
+              data: [59, 88, 97, 99, 33, 61, 71],
+              backgroundColor: 'rgba(13, 148, 136, 0.75)',
+              borderRadius: 5,
+              yAxisID: 'y'
+            },
+            {
+              type: 'line',
+              label: '已交付品質分數',
+              data: [0.266, 0.332, 0.309, 0.392, 0.141, 0.173, 0.156],
+              borderColor: '#E11D48',
+              backgroundColor: '#E11D48',
+              borderWidth: 2.5,
+              pointRadius: 4,
+              tension: 0.2,
+              yAxisID: 'y1'
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { position: 'bottom' } },
+          scales: {
+            y: { type: 'linear', position: 'left', min: 0, max: 110, grid: { color: tc.grid }, title: { display: true, text: '交付率 (%)' } },
+            y1: { type: 'linear', position: 'right', min: 0, max: 0.45, grid: { drawOnChartArea: false }, title: { display: true, text: '品質分數' } },
+            x: { grid: { display: false }, ticks: { font: { size: 10 } } }
+          }
+        }
+      });
+
+      // Chart 3: DeepSeek Super-Agent
+      charts.sa = new Chart(document.getElementById('chart-superagent'), {
+        type: 'bar',
+        data: {
+          labels: ['完成時間中位數 (分鐘)', 'p95 尾端延遲 (分鐘)', '快取讀取 (百萬 Tokens)'],
+          datasets: [
+            {
+              label: '單一工作階段（提示委派）',
+              data: [13.8, 29.0, 10.8],
+              backgroundColor: 'rgba(100, 116, 139, 0.7)',
+              borderRadius: 6
+            },
+            {
+              label: 'Super-Agent 架構',
+              data: [12.4, 15.7, 23.2],
+              backgroundColor: ['#0D9488', '#0D9488', '#D97706'],
+              borderRadius: 6
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { position: 'bottom' } },
+          scales: {
+            y: { beginAtZero: true, grid: { color: tc.grid } },
+            x: { grid: { display: false } }
+          }
+        }
+      });
+
+      // Chart 4: Hugging Face LoRA Adapters
+      charts.lora = new Chart(document.getElementById('chart-lora'), {
+        type: 'bar',
+        data: {
+          labels: ['Pi (+25.5%)', 'OpenCode (+15.7%)', 'Hermes (+13.7%)'],
+          datasets: [
+            {
+              label: '基礎模型 (Qwen3.8-27B)',
+              data: [39.2, 35.3, 29.4],
+              backgroundColor: 'rgba(148, 163, 184, 0.65)',
+              borderRadius: 6
+            },
+            {
+              label: '加裝 Harness 專屬 LoRA',
+              data: [64.7, 51.0, 43.1],
+              backgroundColor: 'rgba(79, 70, 229, 0.88)',
+              borderRadius: 6
+            }
+          ]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { position: 'bottom' } },
+          scales: {
+            x: { beginAtZero: true, max: 75, grid: { color: tc.grid }, title: { display: true, text: 'SWE-bench Pro 成功率 (%)' } },
+            y: { grid: { display: false } }
+          }
+        }
+      });
+
+      // Chart 5: SIM Self-Improvement Memory
+      charts.sim = new Chart(document.getElementById('chart-sim'), {
+        type: 'bar',
+        data: {
+          labels: [
+            '僅繼承成品 Harness',
+            'Harness ＋ 過往問題紀錄',
+            '從零開始自行調適（對照組）',
+            'Harness ＋ 問題與修復歷程'
+          ],
+          datasets: [{
+            label: '最終工作區分數（滿分 100）',
+            data: [73.42, 79.22, 82.98, 84.75],
+            backgroundColor: [
+              'rgba(148, 163, 184, 0.75)',
+              'rgba(79, 70, 229, 0.7)',
+              'rgba(217, 119, 6, 0.75)',
+              'rgba(13, 148, 136, 0.92)'
+            ],
+            borderRadius: 8
+          }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            x: { min: 65, max: 88, grid: { color: tc.grid }, title: { display: true, text: '最終工作區分數 / 100' } },
+            y: { grid: { display: false } }
+          }
+        }
+      });
+    }
+
+    // Toggle Chart 1 Bar/Line
+    document.getElementById('toggle-chart1').addEventListener('click', (e) => {
+      chart1Type = chart1Type === 'bar' ? 'line' : 'bar';
+      e.target.textContent = chart1Type === 'bar' ? '切換折線圖' : '切換長條圖';
+      initCharts();
+    });
+
+    // Dark Mode Toggle + Chart Redraw
+    document.getElementById('theme-toggle').addEventListener('click', () => {
+      document.documentElement.classList.toggle('dark');
+      initCharts();
+    });
+
+    // Initialize charts on load
+    window.addEventListener('load', () => {
+      initCharts();
+    });
+  </script>
+</body>
+</html>

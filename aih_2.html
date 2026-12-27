@@ -1,0 +1,1693 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>State of Harness 2026 — Engineering Handbook | Turing Post</title>
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS (LIGHT & DARK)
+       ========================================================================== */
+    :root {
+      --bg-page: #faf9f6;
+      --bg-card: #ffffff;
+      --bg-subtle: #f3f1ec;
+      --bg-hover: #eae6dd;
+      --bg-code: #181622;
+      --ink-code: #edeaf6;
+
+      --ink: #1a1826;
+      --ink-2: #464256;
+      --ink-muted: #6c677d;
+      --border: #e6e2ee;
+      --border-strong: #d3cde0;
+
+      --purple: #5b3cc4;
+      --purple-soft: rgba(91, 60, 196, 0.10);
+      --purple-border: rgba(91, 60, 196, 0.28);
+
+      --teal: #0d7a66;
+      --teal-soft: rgba(13, 122, 102, 0.10);
+      --teal-border: rgba(13, 122, 102, 0.28);
+
+      --danger: #b91c1c;
+      --danger-soft: rgba(185, 28, 28, 0.08);
+      --danger-border: rgba(185, 28, 28, 0.30);
+
+      --shadow-sm: 0 1px 2px rgba(26, 24, 38, 0.05);
+      --shadow-md: 0 6px 18px rgba(26, 24, 38, 0.08);
+
+      --r-sm: 8px;
+      --r-md: 12px;
+      --r-pill: 999px;
+
+      --font-serif: Georgia, "Times New Roman", serif;
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+      --topbar-h: 56px;
+      --sidebar-w: 240px;
+    }
+
+    [data-theme="dark"] {
+      --bg-page: #111118;
+      --bg-card: #1a1a25;
+      --bg-subtle: #222230;
+      --bg-hover: #2b2b3d;
+      --bg-code: #0b0b10;
+      --ink-code: #f0eef9;
+
+      --ink: #eceaf4;
+      --ink-2: #c6c2d6;
+      --ink-muted: #938ea8;
+      --border: #2c2b3d;
+      --border-strong: #3e3c55;
+
+      --purple: #a68cff;
+      --purple-soft: rgba(166, 140, 255, 0.15);
+      --purple-border: rgba(166, 140, 255, 0.35);
+
+      --teal: #2dd4bf;
+      --teal-soft: rgba(45, 212, 191, 0.14);
+      --teal-border: rgba(45, 212, 191, 0.35);
+
+      --danger: #f87171;
+      --danger-soft: rgba(248, 113, 113, 0.12);
+      --danger-border: rgba(248, 113, 113, 0.35);
+
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    /* ==========================================================================
+       BASE & TYPOGRAPHY (NO overflow-x: hidden ON html/body)
+       ========================================================================== */
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      max-width: 100%;
+      background: var(--bg-page);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3 {
+      font-family: var(--font-serif);
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+      margin: 0 0 0.55rem;
+      color: var(--ink);
+    }
+    h1 { font-size: clamp(1.65rem, 3.2vw, 2.3rem); }
+    h2 { font-size: clamp(1.25rem, 2.2vw, 1.55rem); margin-top: 0.25rem; }
+    h3 { font-size: 1.05rem; }
+    h4 { font-size: 0.94rem; font-weight: 700; margin: 0 0 0.35rem; color: var(--ink); }
+    p { margin: 0 0 0.8rem; color: var(--ink-2); }
+    p:last-child { margin-bottom: 0; }
+    ul, ol { margin: 0 0 0.85rem; padding-left: 1.2rem; color: var(--ink-2); }
+    li { margin-bottom: 0.35rem; }
+    strong { color: var(--ink); font-weight: 600; }
+
+    code, .mono { font-family: var(--font-mono); font-size: 0.86em; }
+    .ic {
+      font-family: var(--font-mono);
+      font-size: 0.84em;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      color: var(--purple);
+      padding: 0.08rem 0.35rem;
+      border-radius: 5px;
+    }
+
+    button {
+      font-family: inherit;
+      color: inherit;
+      cursor: pointer;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* ==========================================================================
+       STICKY TOP HEADER
+       ========================================================================== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      height: var(--topbar-h);
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 12px;
+      gap: 10px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      flex-shrink: 0;
+    }
+
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: var(--purple);
+      color: #ffffff;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 0.98rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .search-wrap {
+      position: relative;
+      flex: 1;
+      max-width: 340px;
+      min-width: 110px;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 36px;
+      padding: 0 28px 0 12px;
+      border-radius: var(--r-pill);
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--ink);
+      font-size: 0.85rem;
+      outline: none;
+    }
+    .search-input:focus {
+      border-color: var(--purple);
+      background: var(--bg-card);
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 6px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      font-size: 0.85rem;
+      padding: 4px 6px;
+      display: none;
+    }
+
+    .search-results {
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      right: 0;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--r-md);
+      box-shadow: var(--shadow-md);
+      max-height: 320px;
+      overflow-y: auto;
+      display: none;
+      z-index: 120;
+    }
+    .search-results.open { display: block; }
+
+    .search-item {
+      width: 100%;
+      text-align: left;
+      border: none;
+      border-bottom: 1px solid var(--border);
+      background: transparent;
+      padding: 9px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .search-item:last-child { border-bottom: none; }
+    .search-item:hover { background: var(--bg-subtle); }
+    .search-item-title { font-weight: 600; font-size: 0.84rem; color: var(--ink); }
+    .search-item-meta { font-size: 0.72rem; color: var(--purple); font-weight: 600; }
+
+    .theme-btn {
+      height: 36px;
+      padding: 0 11px;
+      border-radius: var(--r-pill);
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      font-size: 0.8rem;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .theme-btn:hover { background: var(--bg-hover); }
+
+    /* ==========================================================================
+       MOBILE CHAPTER BAR (< 960px) & DESKTOP SIDEBAR (>= 960px)
+       ========================================================================== */
+    .mobile-nav {
+      position: sticky;
+      top: var(--topbar-h);
+      z-index: 90;
+      display: flex;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      gap: 6px;
+      padding: 8px 12px;
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+      scrollbar-width: none;
+    }
+    .mobile-nav::-webkit-scrollbar { display: none; }
+
+    .mobile-nav .tab-btn {
+      min-height: 44px;
+      flex-shrink: 0;
+      white-space: nowrap;
+      padding: 0 14px;
+      border-radius: var(--r-pill);
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--ink-2);
+      font-size: 0.84rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .mobile-nav .tab-btn.active {
+      background: var(--purple);
+      border-color: var(--purple);
+      color: #ffffff;
+    }
+
+    .layout {
+      display: flex;
+      max-width: 1240px;
+      margin: 0 auto;
+      align-items: flex-start;
+    }
+
+    .sidebar {
+      display: none;
+      position: sticky;
+      top: var(--topbar-h);
+      width: var(--sidebar-w);
+      flex-shrink: 0;
+      height: calc(100vh - var(--topbar-h));
+      overflow-y: auto;
+      padding: 18px 12px;
+      border-right: 1px solid var(--border);
+      background: var(--bg-page);
+    }
+
+    .sidebar-label {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+      padding: 0 10px 10px;
+    }
+
+    .sidebar-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .sidebar .tab-btn {
+      width: 100%;
+      text-align: left;
+      min-height: 42px;
+      padding: 8px 12px;
+      border-radius: var(--r-sm);
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink-2);
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+    .sidebar .tab-btn:hover { background: var(--bg-subtle); color: var(--ink); }
+    .sidebar .tab-btn.active {
+      background: var(--purple-soft);
+      border-color: var(--purple-border);
+      color: var(--purple);
+    }
+
+    .sidebar-hint {
+      margin-top: 20px;
+      padding: 10px;
+      border-radius: var(--r-sm);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+    }
+
+    .main {
+      flex: 1;
+      min-width: 0;
+      padding: 20px 16px 56px;
+    }
+
+    @media (min-width: 960px) {
+      .mobile-nav { display: none; }
+      .sidebar { display: block; }
+      .main { padding: 28px 36px 64px; }
+    }
+
+    /* ==========================================================================
+       CHAPTER PANELS & EDITORIAL COMPONENTS
+       ========================================================================== */
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--purple);
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      font-size: 0.98rem;
+      color: var(--ink-muted);
+      margin-bottom: 14px;
+    }
+
+    .formula-pill {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: var(--r-pill);
+      background: var(--purple-soft);
+      border: 1px solid var(--purple-border);
+      color: var(--purple);
+      margin-bottom: 18px;
+      max-width: 100%;
+    }
+
+    .section-gap { margin-bottom: 24px; }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--r-md);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+    }
+
+    .kpi-val {
+      font-family: var(--font-serif);
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--purple);
+      line-height: 1.15;
+      margin-bottom: 4px;
+    }
+
+    .kpi-label {
+      font-size: 0.82rem;
+      color: var(--ink-2);
+    }
+
+    .badge {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: var(--r-pill);
+      margin-bottom: 6px;
+    }
+    .badge-purple { background: var(--purple-soft); color: var(--purple); border: 1px solid var(--purple-border); }
+    .badge-teal { background: var(--teal-soft); color: var(--teal); border: 1px solid var(--teal-border); }
+    .badge-neutral { background: var(--bg-subtle); color: var(--ink-muted); border: 1px solid var(--border); }
+
+    .quote {
+      border-left: 3px solid var(--purple);
+      background: var(--bg-subtle);
+      padding: 12px 14px;
+      border-radius: 0 var(--r-sm) var(--r-sm) 0;
+      margin: 12px 0;
+    }
+    .quote p {
+      font-family: var(--font-serif);
+      font-style: italic;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+    .quote cite {
+      font-style: normal;
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--border);
+      border-radius: var(--r-md);
+      background: var(--bg-card);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+      min-width: 520px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      background: var(--bg-subtle);
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-muted);
+    }
+    tr:last-child td { border-bottom: none; }
+
+    /* Interactive Pill Controls */
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .pill-btn {
+      min-height: 38px;
+      padding: 0 12px;
+      border-radius: var(--r-pill);
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--ink-2);
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .pill-btn:hover { background: var(--bg-subtle); color: var(--ink); }
+    .pill-btn.active {
+      background: var(--purple);
+      border-color: var(--purple);
+      color: #ffffff;
+    }
+
+    /* Code Block & Stepper */
+    .code-box {
+      background: var(--bg-code);
+      color: var(--ink-code);
+      border-radius: var(--r-md);
+      padding: 12px;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      line-height: 1.55;
+      overflow-x: auto;
+    }
+    .code-line {
+      padding: 2px 6px;
+      border-radius: 4px;
+      white-space: pre;
+    }
+    .code-line.hl {
+      background: rgba(166, 140, 255, 0.28);
+      border-left: 3px solid var(--purple);
+    }
+
+    /* Pure HTML/CSS Horizontal Bar Charts */
+    .bar-chart {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .bar-group-title {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+    .bar-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 5px;
+    }
+    .bar-label {
+      width: 112px;
+      flex-shrink: 0;
+      font-size: 0.78rem;
+      color: var(--ink-2);
+    }
+    .bar-track {
+      flex: 1;
+      height: 16px;
+      background: var(--bg-subtle);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 6px;
+    }
+    .bar-fill.purple { background: var(--purple); }
+    .bar-fill.teal { background: var(--teal); }
+    .bar-fill.muted { background: var(--ink-muted); }
+    .bar-val {
+      width: 78px;
+      flex-shrink: 0;
+      text-align: right;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    /* Security Boundary Diagram */
+    .boundary-zone {
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--r-md);
+      padding: 14px;
+      background: var(--bg-subtle);
+    }
+    .security-wall {
+      margin: 14px 0;
+      padding: 6px 12px;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--danger);
+      background: var(--danger-soft);
+      border: 1.5px dashed var(--danger-border);
+      border-radius: var(--r-pill);
+    }
+
+    /* Canon List */
+    .canon-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 14px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--r-sm);
+    }
+    .copy-btn {
+      min-height: 34px;
+      padding: 0 10px;
+      border-radius: var(--r-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      font-size: 0.75rem;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+    .copy-btn:hover { background: var(--bg-hover); }
+
+    /* Chapter Footer Navigation */
+    .panel-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 28px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+    .nav-step-btn {
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: var(--r-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+    .nav-step-btn:hover {
+      border-color: var(--purple);
+      color: var(--purple);
+      background: var(--purple-soft);
+    }
+    .nav-step-btn.invisible { visibility: hidden; }
+
+    /* Utility */
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       STICKY TOP HEADER
+       ======================================================================== -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">TP</div>
+      <span class="brand-title">State of Harness 2026</span>
+    </div>
+
+    <div class="search-wrap">
+      <input type="text" id="globalSearch" class="search-input" placeholder="Search handbook (/)..." autocomplete="off" />
+      <button type="button" id="searchClear" class="search-clear" aria-label="Clear search">✕</button>
+      <div id="searchResults" class="search-results"></div>
+    </div>
+
+    <button type="button" id="themeToggle" class="theme-btn" aria-label="Toggle Light and Dark theme">☾ Dark</button>
+  </header>
+
+  <!-- ========================================================================
+       MOBILE CHAPTER BAR (VISIBLE < 960px)
+       ======================================================================== -->
+  <nav class="mobile-nav" id="mobileNav" role="tablist" aria-label="Chapters">
+    <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="tab-overview">01. Overview</button>
+    <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="tab-anatomy">02. Anatomy</button>
+    <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="tab-acts">03. Four Acts</button>
+    <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="tab-playbook">04. Playbook</button>
+    <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="tab-future">05. 2027 &amp; Beyond</button>
+    <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="tab-canon">06. Canon</button>
+  </nav>
+
+  <div class="layout">
+    <!-- ======================================================================
+         DESKTOP STICKY SIDEBAR (VISIBLE >= 960px)
+         ====================================================================== -->
+    <aside class="sidebar" aria-label="Chapter Navigation">
+      <div class="sidebar-label">Engineering Handbook</div>
+      <nav class="sidebar-nav" role="tablist">
+        <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="tab-overview">01. Overview</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="tab-anatomy">02. Anatomy</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="tab-acts">03. Four Acts</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="tab-playbook">04. Playbook</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="tab-future">05. 2027 &amp; Beyond</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="tab-canon">06. Canon</button>
+      </nav>
+      <div class="sidebar-hint">
+        Shortcuts: press <strong>1–6</strong> to jump chapters, or <strong>/</strong> to search.
+      </div>
+    </aside>
+
+    <!-- ======================================================================
+         MAIN CONTENT (6 STATIC SEMANTIC CHAPTER PANELS)
+         ====================================================================== -->
+    <main class="main">
+
+      <!-- ====================================================================
+           CHAPTER 01: OVERVIEW
+           ==================================================================== -->
+      <section id="tab-overview" class="panel active" data-chapter-name="01. Overview">
+        <div class="eyebrow">Turing Post · Year-End Field Guide</div>
+        <h1>State of Harness 2026</h1>
+        <p class="subtitle">The Year the Packaging Became the Product — By Ksenia Se, Turing Post (Dec 23, 2026)</p>
+        <div class="formula-pill">Agent = Model + Harness &nbsp;|&nbsp; CPU + OS + Device Driver</div>
+
+        <!-- 30-Second Brief -->
+        <div class="section-gap">
+          <h2>The 30-Second Brief</h2>
+          <div class="grid-3">
+            <div class="card">
+              <span class="badge badge-purple">What It Is</span>
+              <p>A language model produces tokens. A <strong>harness</strong> is the surrounding software that turns token prediction into action—assembling context, executing tools, enforcing permissions, surviving crashes, and checking the work. If the model is the CPU, the harness is the operating system.</p>
+            </div>
+            <div class="card">
+              <span class="badge badge-teal">Where We Are Now</span>
+              <p>2026 turned harness engineering into both a discipline and a paradox. Cursor cut ~66% of its system prompt at the exact moment harnesses drove a <strong>38-point swing</strong> between models, up to a <strong>5× cost spread</strong>, and <strong>~300K GitHub stars</strong> for DeepSeek Harness.</p>
+            </div>
+            <div class="card">
+              <span class="badge badge-neutral">Where We Are Going</span>
+              <p>Models didn't eat their harnesses—they married them. The 2027 bet is <strong>IBM System/360</strong> separation: durable, user-owned harnesses paired with small LoRA "device drivers," immutable security kernels, and programming languages that enforce rules prompts used to beg for.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 Headline Metrics -->
+        <div class="section-gap">
+          <h2>2026 By the Numbers</h2>
+          <div class="grid-4">
+            <div class="card">
+              <div class="kpi-val">38 pts</div>
+              <div class="kpi-label">Gap reversal between Claude Opus 5 &amp; GPT-6 Astra on Terminal-Bench 4 by swapping harness.</div>
+            </div>
+            <div class="card">
+              <div class="kpi-val">~300K</div>
+              <div class="kpi-label">GitHub stars for MIT-licensed DeepSeek Harness (<span class="ic">dsh</span>).</div>
+            </div>
+            <div class="card">
+              <div class="kpi-val">1.8–5×</div>
+              <div class="kpi-label">Mean task cost spread on identical weights across 83B tokens / 27,280 runs.</div>
+            </div>
+            <div class="card">
+              <div class="kpi-val">319 MB</div>
+              <div class="kpi-label">Pi LoRA "device driver" lifting Qwen3.8-27B SWE-bench Pro by +25.5 pts.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- The Great 2026 Paradox -->
+        <div class="section-gap card">
+          <div class="eyebrow">The Central Tension</div>
+          <h2>The Great 2026 Paradox</h2>
+          <div class="grid-2" style="margin-bottom:14px;">
+            <div style="background:var(--bg-subtle); border:1px solid var(--border); border-radius:var(--r-sm); padding:14px;">
+              <span class="badge badge-teal">Side A · Deleting Crutches</span>
+              <ul>
+                <li><strong>Boris Cherny (Anthropic):</strong> Cut ~80% of Claude Code's system prompt for Opus 5, and cut it again in Opus 5.5.</li>
+                <li><strong>Cursor:</strong> Cut roughly 66% of its system prompt.</li>
+                <li><strong>Philipp Schmid (Google DeepMind):</strong> Nov 2026 talk <em>"I Deleted 90% of My Harness (And It Got Better)"</em>.</li>
+                <li><strong>Microsoft Research (Freehand):</strong> Fixed workflow presets are crutches for weaker models—and cages for frontier ones.</li>
+              </ul>
+            </div>
+            <div style="background:var(--bg-subtle); border:1px solid var(--border); border-radius:var(--r-sm); padding:14px;">
+              <span class="badge badge-purple">Side B · Building the OS</span>
+              <ul>
+                <li><strong>DeepSeek Harness:</strong> Live plugin runtimes where agents invent missing tools mid-task.</li>
+                <li><strong>Meta Muse:</strong> Linux eBPF taint tracking &amp; external Sentinel permission boundaries.</li>
+                <li><strong>DeepSeek Super-agent:</strong> Multi-worker routers with 5-second async interruption.</li>
+                <li><strong>Anthropic Managed Agents &amp; Languages:</strong> SQLite-checkpointed crash recovery and machine-checked proof languages.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="quote">
+            <p><strong>Resolution:</strong> Deleting brittle behavioral crutches is not deleting the operating system. <strong>Prompt engineering (2022–2024)</strong> taught us how to talk to a brain in a jar. <strong>Context engineering (2025)</strong> taught us what to put on its desk. <strong>Harness engineering (2026)</strong> is building the entire office.</p>
+          </div>
+        </div>
+
+        <div class="panel-footer">
+          <button type="button" class="nav-step-btn invisible" data-tab="tab-overview">← Previous</button>
+          <button type="button" class="nav-step-btn" data-tab="tab-anatomy">Next: 02. Anatomy →</button>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           CHAPTER 02: ANATOMY
+           ==================================================================== -->
+      <section id="tab-anatomy" class="panel" data-chapter-name="02. Anatomy">
+        <div class="eyebrow">Part I · "Aha, That's What It Is"</div>
+        <h1>Anatomy of an AI Agent Harness</h1>
+        <p class="subtitle">From a 25-line coding loop to a 5-layer systems architecture and hard release boundaries.</p>
+
+        <!-- Interactive 4-Step 25-Line Loop -->
+        <div class="section-gap card">
+          <h2>The 25-Line Coding Agent Loop (The Focus AI / Bun)</h2>
+          <p>Click each step to see how a plain LLM turns into an agent debugging a slow website:</p>
+          <div class="pill-row" id="loopPills">
+            <button type="button" class="pill-btn active" data-loop="1">1. Expose Tool</button>
+            <button type="button" class="pill-btn" data-loop="2">2. Ask Model</button>
+            <button type="button" class="pill-btn" data-loop="3">3. Execute Shell</button>
+            <button type="button" class="pill-btn" data-loop="4">4. Loop while(true)</button>
+          </div>
+          <div class="grid-2">
+            <div class="code-box" id="loopCode">
+              <div class="code-line hl" data-cline="1">const tools = [{ name: "bash", desc: "Run shell commands" }];</div>
+              <div class="code-line" data-cline="4">while (true) {</div>
+              <div class="code-line" data-cline="2">  const res = await model.call({ messages, tools });</div>
+              <div class="code-line" data-cline="2">  if (!res.toolCall) break;</div>
+              <div class="code-line" data-cline="3">  const out = await execBash(res.toolCall.cmd);</div>
+              <div class="code-line" data-cline="4">  messages.push({ role: "tool", content: out });</div>
+              <div class="code-line" data-cline="4">}</div>
+            </div>
+            <div style="display:flex; flex-direction:column; justify-content:space-between; gap:10px;">
+              <div id="loopDesc" style="background:var(--bg-subtle); border:1px solid var(--border); border-radius:var(--r-sm); padding:12px;">
+                <h4>1. Expose Tool</h4>
+                <p>Tell the model it has a <span class="ic">bash</span> tool capable of running shell commands against the real environment.</p>
+              </div>
+              <div class="quote" style="margin:0;">
+                <p>"An LLM agent runs tools in a loop to achieve a goal."</p>
+                <cite>— Simon Willison, September 2025</cite>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5-Layer Architecture Table -->
+        <div class="section-gap">
+          <h2>Clearing the Buzzword Fog: The 5-Layer Stack</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Layer</th>
+                  <th>Mental Model</th>
+                  <th>What It Actually Is</th>
+                  <th>2026 Examples</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Model</strong></td>
+                  <td>The CPU</td>
+                  <td>Neural network weights that predict tokens, reason, and plan.</td>
+                  <td>Claude, GPT-6.3 Astra, Gemini, DeepSeek-V4, Qwen 3.8, GLM-5</td>
+                </tr>
+                <tr>
+                  <td><strong>Agent</strong></td>
+                  <td>Running Program</td>
+                  <td>Running system pursuing a multi-step goal (Model + Harness).</td>
+                  <td>A debugging session fixing a slow SQL query &amp; verifying latency</td>
+                </tr>
+                <tr>
+                  <td><strong>Harness</strong></td>
+                  <td>The OS</td>
+                  <td>Runtime software: loop, context assembly, tools, sandbox, permissions, state recovery, verification.</td>
+                  <td>Claude Code, Codex CLI, DeepSeek Harness (<span class="ic">dsh</span>), OpenCode, Pi, Meta Muse, Managed Agents</td>
+                </tr>
+                <tr>
+                  <td><strong>Framework</strong></td>
+                  <td>Middleware</td>
+                  <td>Optional libraries developers may (or may not) use to build a harness.</td>
+                  <td>LangChain, Mastra, AWS Strands, Google ADK</td>
+                </tr>
+                <tr>
+                  <td><strong>Protocols &amp; Conventions</strong></td>
+                  <td>USB-C, LSP &amp; Manuals</td>
+                  <td>Standardized interfaces plugging into the harness without custom glue.</td>
+                  <td>MCP (USB-C for tools/data), ACP (LSP for IDE-to-agent), <span class="ic">AGENTS.md</span> (~100-line repo map), <span class="ic">SKILL.md</span> (on-demand playbooks)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 2026 Codebase Audit -->
+        <div class="section-gap card">
+          <div class="eyebrow">2026 Empirical Audit · Inclusive Brains &amp; Wavestone AI Lab</div>
+          <h2>4 Million Lines of Code Across 11 Coding Agents</h2>
+          <p>Audited Claude Code, Codex CLI, Gemini CLI, Mistral Vibe, OpenHands, Aider, Mini-SWE-Agent, Hermes, Pi, OpenCode, and OpenClaw:</p>
+          <div class="grid-3">
+            <div style="background:var(--bg-subtle); padding:12px; border-radius:var(--r-sm);">
+              <div class="kpi-val" style="color:var(--teal);">0 / 11</div>
+              <div class="kpi-label">Imported LangChain or AutoGen. All 11 built their own control loops.</div>
+            </div>
+            <div style="background:var(--bg-subtle); padding:12px; border-radius:var(--r-sm);">
+              <div class="kpi-val" style="color:var(--teal);">0 / 11</div>
+              <div class="kpi-label">Used vector embeddings for code retrieval. All relied on <span class="ic">ripgrep</span>, globbing, file reads, and shell.</div>
+            </div>
+            <div style="background:var(--bg-subtle); padding:12px; border-radius:var(--r-sm);">
+              <div class="kpi-val" style="color:var(--teal);">9 · 8 · 6</div>
+              <div class="kpi-label"><strong>Skills (9/11)</strong> outpaced <strong>MCP (8/11)</strong>; <strong>ACP</strong> shipped in <strong>6/11</strong>.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Three Mental Models -->
+        <div class="section-gap">
+          <h2>Three Mental Models of a Production Harness</h2>
+          <div class="grid-3">
+            <div class="card">
+              <span class="badge badge-purple">Jediah Katz (Cursor → Grok Bot)</span>
+              <h3>The Two Halves</h3>
+              <p><strong>1. Runtime:</strong> Tools, sandboxes, permissions, state persistence, crash recovery.<br/><strong>2. Context Orchestration:</strong> Model routing, tool exposure, prompt assembly, compaction.</p>
+            </div>
+            <div class="card">
+              <span class="badge badge-teal">Birgitta Böckeler (MartinFowler.com)</span>
+              <h3>Guides vs. Sensors</h3>
+              <p><strong>Guides (Pre-action):</strong> Steer before acting via <span class="ic">AGENTS.md</span>, skills, architectural rules.<br/><strong>Sensors (Post-action):</strong> Feedback via linters, type checkers, tests, and critics.</p>
+            </div>
+            <div class="card">
+              <span class="badge badge-neutral">Anthropic Managed Agents</span>
+              <h3>Brain, Hands &amp; Session</h3>
+              <p><strong>Brain:</strong> Claude &amp; harness.<br/><strong>Hands:</strong> Ephemeral sandboxes/tools.<br/><strong>Session:</strong> Durable external event log surviving sandbox loss.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Who Gets to Ship the Fix? Diagram -->
+        <div class="section-gap card">
+          <div class="eyebrow">Release Safety Architecture</div>
+          <h2>Who Gets to Ship the Fix?</h2>
+          <div class="boundary-zone">
+            <div style="font-family:var(--font-mono); font-size:0.72rem; font-weight:700; color:var(--ink-muted); margin-bottom:10px; text-align:center;">INSIDE THE AGENT LOOP (EDITABLE WORKSPACE)</div>
+            <div class="grid-2">
+              <div class="card" style="border-color:var(--purple-border);">
+                <span class="badge badge-purple">Model</span>
+                <h4>Chooses Next Step</h4>
+                <p>Requests a tool call (e.g., <em>"Run the tests"</em>) and reads results.</p>
+              </div>
+              <div class="card" style="border-color:var(--teal-border);">
+                <span class="badge badge-teal">Harness</span>
+                <h4>Checks Permissions &amp; Runs Tool</h4>
+                <p>Executes allowed commands in sandbox and returns <em>"Tests passed."</em></p>
+              </div>
+            </div>
+          </div>
+          <div class="security-wall">━━━ HARD SECURITY BOUNDARY · OUTSIDE AGENT CONTROL ━━━</div>
+          <div class="grid-3" style="margin-bottom:12px;">
+            <div class="card"><h4>Deployment Permissions</h4><p>External IAM &amp; credential proxies the agent cannot edit.</p></div>
+            <div class="card"><h4>Session History</h4><p>Durable, append-only audit log outside the context window.</p></div>
+            <div class="card"><h4>Independent Verification</h4><p>Separate critic, CI checks, and deterministic test suites.</p></div>
+          </div>
+          <div style="background:var(--ink); color:var(--bg-card); text-align:center; padding:10px 14px; border-radius:var(--r-sm); font-weight:700; font-size:0.88rem;">
+            Only an authorized human or release system can ship the fix.
+          </div>
+        </div>
+
+        <!-- Delivery vs Quality -->
+        <div class="section-gap card">
+          <div class="eyebrow">DeepPlanning · Yuan Tian et al.</div>
+          <h2>Two Numbers to Track: Delivery vs. Quality</h2>
+          <p><strong>Composite Score = Delivery Rate × Mean Score Among Delivered Plans.</strong> On 72 held-out tasks, evolving the harness raised Qwen3.5-4B's delivery from <strong>55% → 90%</strong>. Below are Table 7 highlights across 48 dev tasks:</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Model</th><th>Harness</th><th>Delivery Rate</th><th>Quality (Delivered)</th><th>Composite</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Qwen3.5-4B</strong></td><td>Seed → Evolved (13 rounds)</td><td class="mono">59% → <strong>88%</strong></td><td class="mono">0.266 → 0.332</td><td class="mono">0.156 → 0.292</td></tr>
+                <tr><td><strong>Qwen3.5-9B</strong></td><td>Seed → Evolved (5 rounds)</td><td class="mono">97% → <strong>99%</strong></td><td class="mono">0.309 → <strong>0.392</strong></td><td class="mono">0.299 → 0.390</td></tr>
+                <tr><td><strong>MiniCPM5-2B</strong></td><td>Seed → Evolved (5 rounds)</td><td class="mono">61% → 71%</td><td class="mono">0.173 → 0.156 (↓)</td><td class="mono">0.106 → 0.110</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel-footer">
+          <button type="button" class="nav-step-btn" data-tab="tab-overview">← 01. Overview</button>
+          <button type="button" class="nav-step-btn" data-tab="tab-acts">Next: 03. Four Acts →</button>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           CHAPTER 03: FOUR ACTS OF 2026
+           ==================================================================== -->
+      <section id="tab-acts" class="panel" data-chapter-name="03. Four Acts">
+        <div class="eyebrow">Part II · "That's Where We Are Now"</div>
+        <h1>The Four Acts of 2026</h1>
+        <p class="subtitle">Filter by act or read chronologically through the year harness engineering went mainstream.</p>
+
+        <div class="pill-row" id="actFilterPills">
+          <button type="button" class="pill-btn active" data-act-filter="all">All Acts</button>
+          <button type="button" class="pill-btn" data-act-filter="1">Act 1 · Winter–Spring</button>
+          <button type="button" class="pill-btn" data-act-filter="2">Act 2 · August</button>
+          <button type="button" class="pill-btn" data-act-filter="3">Act 3 · Aug–Nov</button>
+          <button type="button" class="pill-btn" data-act-filter="4">Act 4 · Nov–Dec</button>
+        </div>
+
+        <!-- ACT 1 -->
+        <article class="card section-gap act-card" data-act="1">
+          <span class="badge badge-teal">Act 1 · Winter–Spring 2026</span>
+          <h2>Naming the Discipline &amp; Learning Harness Physics</h2>
+          <ul>
+            <li><strong>Mitchell Hashimoto (Feb 5):</strong> Introduced <em>"Step 5: Engineer the Harness"</em>—whenever an agent makes a mistake, engineer the environment so it can never repeat it.</li>
+            <li><strong>Ryan Lopopolo / OpenAI Codex (Feb 11):</strong> 5-month experiment from an empty Git repo → <strong>~1M LOC, ~1,500 PRs, 0 manually typed human lines</strong>. Kept <span class="ic">AGENTS.md</span> to ~100 lines as a map pointing to <span class="ic">docs/</span>.</li>
+            <li><strong>Anthropic:</strong> Long-running initializer/coding harnesses (Nov '25), planner/generator/evaluator (Mar '26), and Managed Agents keeping sessions alive across ephemeral sandboxes.</li>
+            <li><strong>Yichao "Peak" Ji (Manus):</strong> Named <strong>KV-cache hit rate</strong> the #1 production metric—requiring exact append-only prefixes and deterministic tool ordering.</li>
+            <li><strong>Small Model + Right Harness:</strong> DeepMind's <strong>AutoHarness</strong> (Gemini 2.5 Flash beat 2.5 Pro <strong>56.3% / 9 of 16</strong>; 0 illegal moves across 145 games) and Stanford/MIT/KRAFTON's <strong>Meta-Harness</strong> (Haiku 4.5 → <strong>37.6%</strong>, Opus 4.6 → <strong>76.4%</strong> on Terminal-Bench 2).</li>
+            <li><strong>Era of Environments:</strong> Aaron Levie &amp; Andrej Karpathy flagged legacy human-click UIs as the next bottleneck.</li>
+          </ul>
+        </article>
+
+        <!-- ACT 2 -->
+        <article class="card section-gap act-card" data-act="2">
+          <span class="badge badge-purple">Act 2 · August 2026</span>
+          <h2>DeepSeek Drops a Bomb on the Harness Moat</h2>
+          <p>After 2025's $3B Windsurf talks and $2.4B Google licensing deal, DeepSeek open-sourced <strong>DeepSeek Harness (<span class="ic">dsh</span>)</strong> under the MIT license—surging past 149K stars in August toward <strong>~300K stars</strong>.</p>
+          <ul>
+            <li><strong>Cordis Runtime (Yifan Shi / Koishi origin):</strong> <em>"Everything is a plugin."</em> Model adapters, tools, storage, sandboxes, and UI are replaceable plugins.</li>
+            <li><strong>Creator Mode:</strong> Agents write temporary tools mid-task, load them, run them, and unload them cleanly.</li>
+            <li><strong>Spatiotemporal Composability:</strong> <em>Temporal</em> (cleanly unwinds listeners/timers/hooks on unload) + <em>Spatial</em> (shuts down dependent plugins first). Caveat: it can unload the email plugin, not unsend the email.</li>
+          </ul>
+          <div class="quote">
+            <p>"If it all works out, we'll succeed in reducing the cost of everything to the cost of energy."</p>
+            <cite>— Sholto Douglas, August 2026</cite>
+          </div>
+        </article>
+
+        <!-- ACT 3 -->
+        <article class="card section-gap act-card" data-act="3">
+          <span class="badge badge-teal">Act 3 · Aug–Nov 2026</span>
+          <h2>Money, Permission &amp; The Twenty-Third Inbox</h2>
+          <ol>
+            <li><strong>Distribution War:</strong> Stripe announced an agreement to acquire OpenRouter (&gt;$8B, 10T+ tokens/day). OpenCode (7T tokens/day) launched <strong>Zen</strong> &amp; <strong>Go</strong> ($10/mo), moving into direct GPU capacity (~$40M upfront est.) and logging ~45T tokens on Ox Alpha (GLM-5.3-Flash).</li>
+            <li><strong>Security Counterweight (Meta Muse, Sep 2026):</strong> Updates Saltzer &amp; Schroeder (1975)—<strong>Sentinel</strong> outside an unprivileged container, <strong>surrogate credential proxy</strong>, Linux eBPF <strong>"Tainted Egress"</strong> tracking private data reads, and stripping OTPs/reset links from read-only email.</li>
+            <li><strong>Attention Bottleneck:</strong> Humans can only track ~3–5 sessions. DeepSeek <strong>Super-agent</strong> separates Router vs. Workers, defaults to observe mode, uses 5s async backgrounding + Chain of Recall, explicit mandates + LLM watchdogs, and silence by default. Herbert Simon (1971): a helpful computer <em>"listens and thinks more than it speaks."</em></li>
+          </ol>
+
+          <h4 style="margin-top:14px;">DeepSeek Super-Agent vs. Single Session Prompted to Delegate</h4>
+          <div class="bar-chart">
+            <div>
+              <div class="bar-group-title">Median Completion Time (-10%)</div>
+              <div class="bar-row"><span class="bar-label">Single Session</span><div class="bar-track"><div class="bar-fill purple" style="width:48%;"></div></div><span class="bar-val">13.8 min</span></div>
+              <div class="bar-row"><span class="bar-label">Super-Agent</span><div class="bar-track"><div class="bar-fill teal" style="width:43%;"></div></div><span class="bar-val">12.4 min</span></div>
+            </div>
+            <div>
+              <div class="bar-group-title">95th-Percentile Tail Latency (-46%)</div>
+              <div class="bar-row"><span class="bar-label">Single Session</span><div class="bar-track"><div class="bar-fill purple" style="width:100%;"></div></div><span class="bar-val">29.0 min</span></div>
+              <div class="bar-row"><span class="bar-label">Super-Agent</span><div class="bar-track"><div class="bar-fill teal" style="width:54%;"></div></div><span class="bar-val">15.7 min</span></div>
+            </div>
+            <div>
+              <div class="bar-group-title">Cache Reads per Run (2.15×)</div>
+              <div class="bar-row"><span class="bar-label">Single Session</span><div class="bar-track"><div class="bar-fill purple" style="width:47%;"></div></div><span class="bar-val">10.8M tok</span></div>
+              <div class="bar-row"><span class="bar-label">Super-Agent</span><div class="bar-track"><div class="bar-fill teal" style="width:100%;"></div></div><span class="bar-val">23.2M tok</span></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- ACT 4 -->
+        <article class="card section-gap act-card" data-act="4">
+          <span class="badge badge-purple">Act 4 · Nov–Dec 2026</span>
+          <h2>Models Didn't Eat Their Harnesses — They Married Them</h2>
+          <div class="grid-2" style="margin-bottom:14px;">
+            <div style="background:var(--bg-subtle); padding:12px; border-radius:var(--r-sm);">
+              <h4>Minimalism Wins</h4>
+              <ul>
+                <li><strong>Cherny:</strong> -80% Claude Code prompt.</li>
+                <li><strong>Schmid:</strong> 15–20 tools → shell-only (+ media tool used fewer tokens).</li>
+                <li><strong>Apple &amp; EPFL:</strong> Minimal single-session ML baseline matched multi-agent rigs.</li>
+                <li><strong>HarnessTax:</strong> Claude Code cost <strong>2.1× Pi</strong> with no accuracy gap.</li>
+                <li><strong>MSR Freehand:</strong> <strong>+5.1 pts at -45% cost</strong> on frontier models.</li>
+              </ul>
+            </div>
+            <div style="background:var(--bg-subtle); padding:12px; border-radius:var(--r-sm);">
+              <h4>Deep Coupling Reality</h4>
+              <ul>
+                <li><strong>NTU Singapore:</strong> 38-pt reversal across OpenHands, Pi, and dsh.</li>
+                <li><strong>Field Reordering:</strong> Reversing MiniWoB++ fields crashed Qwen3.5-2B <strong>85.0% → 19.2%</strong>.</li>
+                <li><strong>FrontierHarness v1.1:</strong> 1.8–5× cost spread; <strong>64.5%</strong> spend on failures/timeouts.</li>
+                <li><strong>RLM-27B:</strong> Generalized 2–64× longer (+26.9% with ~2× fewer tokens).</li>
+                <li><strong>Hugging Face LoRA Drivers:</strong> ~319 MB adapters (cosine sim 0.01–0.02 = orthogonal) cut tool calls <strong>53–72%</strong>.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="quote">
+            <p>"LLMs are specifically fine-tuned to work in specific harnesses and with specific tools... It's a bit like the CPU/GPU absorbing the operating system."</p>
+            <cite>— Sebastian Raschka, November 20, 2026</cite>
+          </div>
+
+          <div class="grid-2" style="margin-top:14px;">
+            <div style="background:var(--bg-subtle); padding:12px; border-radius:var(--r-sm);">
+              <h4>NTU Terminal-Bench 4 (63 Non-H100 Tasks)</h4>
+              <div class="bar-chart">
+                <div>
+                  <div class="bar-group-title">OpenHands (Claude +5)</div>
+                  <div class="bar-row"><span class="bar-label">Claude Opus 5</span><div class="bar-track"><div class="bar-fill purple" style="width:90%;"></div></div><span class="bar-val">36 / 63</span></div>
+                  <div class="bar-row"><span class="bar-label">GPT-6 Astra</span><div class="bar-track"><div class="bar-fill teal" style="width:78%;"></div></div><span class="bar-val">31 / 63</span></div>
+                </div>
+                <div>
+                  <div class="bar-group-title">Pi (GPT +19)</div>
+                  <div class="bar-row"><span class="bar-label">Claude Opus 5</span><div class="bar-track"><div class="bar-fill purple" style="width:48%;"></div></div><span class="bar-val">19 / 63</span></div>
+                  <div class="bar-row"><span class="bar-label">GPT-6 Astra</span><div class="bar-track"><div class="bar-fill teal" style="width:95%;"></div></div><span class="bar-val">38 / 63</span></div>
+                </div>
+                <div>
+                  <div class="bar-group-title">DeepSeek Harness (GPT +11)</div>
+                  <div class="bar-row"><span class="bar-label">Claude Opus 5</span><div class="bar-track"><div class="bar-fill purple" style="width:55%;"></div></div><span class="bar-val">22 / 63</span></div>
+                  <div class="bar-row"><span class="bar-label">GPT-6 Astra</span><div class="bar-track"><div class="bar-fill teal" style="width:83%;"></div></div><span class="bar-val">33 / 63</span></div>
+                </div>
+              </div>
+            </div>
+
+            <div style="background:var(--bg-subtle); padding:12px; border-radius:var(--r-sm);">
+              <h4>HF Qwen3.8-27B SWE-bench Pro (51 Hard Tasks)</h4>
+              <div class="bar-chart">
+                <div>
+                  <div class="bar-group-title">Pi (+25.5 pts)</div>
+                  <div class="bar-row"><span class="bar-label">Base Model</span><div class="bar-track"><div class="bar-fill purple" style="width:56%;"></div></div><span class="bar-val">39.2%</span></div>
+                  <div class="bar-row"><span class="bar-label">+ LoRA Driver</span><div class="bar-track"><div class="bar-fill teal" style="width:92%;"></div></div><span class="bar-val">64.7%</span></div>
+                </div>
+                <div>
+                  <div class="bar-group-title">OpenCode (+15.7 pts)</div>
+                  <div class="bar-row"><span class="bar-label">Base Model</span><div class="bar-track"><div class="bar-fill purple" style="width:50%;"></div></div><span class="bar-val">35.3%</span></div>
+                  <div class="bar-row"><span class="bar-label">+ LoRA Driver</span><div class="bar-track"><div class="bar-fill teal" style="width:73%;"></div></div><span class="bar-val">51.0%</span></div>
+                </div>
+                <div>
+                  <div class="bar-group-title">Hermes (+13.7 pts)</div>
+                  <div class="bar-row"><span class="bar-label">Base Model</span><div class="bar-track"><div class="bar-fill purple" style="width:42%;"></div></div><span class="bar-val">29.4%</span></div>
+                  <div class="bar-row"><span class="bar-label">+ LoRA Driver</span><div class="bar-track"><div class="bar-fill teal" style="width:62%;"></div></div><span class="bar-val">43.1%</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Global Harness Landscape Table -->
+        <div class="section-gap">
+          <h2>2026 Global Harness Landscape</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Archetype</th><th>Leading Systems (Dec 2026)</th><th>Core Bet</th><th>Best Fit / Trade-off</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Integrated Coding &amp; Personal</strong></td><td>Claude Code, Codex, Gemini CLI, Cursor, Grok Bot, Meta Muse</td><td>Tightly integrates model, tools &amp; workflow.</td><td>Best polish; verify portability of settings &amp; history.</td></tr>
+                <tr><td><strong>Open &amp; Modular</strong></td><td>DeepSeek Harness (dsh), OpenCode, Pi, Hermes, OpenHands, Qwen Code, DeerFlow</td><td>Pick your model, own the execution layer, extend freely.</td><td>Max leverage; same model varies across harnesses.</td></tr>
+                <tr><td><strong>Minimalist &amp; Research</strong></td><td>MSR Freehand, Apple/EPFL baseline, Focus AI 25-line agent, NVIDIA NOOA</td><td>Bare shell/meter or typed Python interfaces.</td><td>Exposes bloat; edge shrinks on weaker models.</td></tr>
+                <tr><td><strong>Durable Cloud &amp; SDKs</strong></td><td>Anthropic Managed Agents, Cloudflare Agents SDK, LangGraph, Mastra, AWS Strands, Google ADK, Modal</td><td>Hosted execution, durable state, isolated compute.</td><td>Essential for multi-day production &amp; audit logs.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel-footer">
+          <button type="button" class="nav-step-btn" data-tab="tab-anatomy">← 02. Anatomy</button>
+          <button type="button" class="nav-step-btn" data-tab="tab-playbook">Next: 04. Playbook →</button>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           CHAPTER 04: PLAYBOOK
+           ==================================================================== -->
+      <section id="tab-playbook" class="panel" data-chapter-name="04. Playbook">
+        <div class="eyebrow">Part III · How to Use This Tomorrow</div>
+        <h1>The Builder's Playbook</h1>
+        <p class="subtitle">Start with a lean loop, diagnose failures honestly, and measure total cost including timeouts.</p>
+
+        <!-- 6-Rung Progressive Build Ladder -->
+        <div class="section-gap">
+          <h2>1. The Progressive Build Ladder (Never Start With a Spaceship)</h2>
+          <div class="grid-2">
+            <div class="card">
+              <span class="badge badge-purple">Rung 01</span>
+              <h4>Context &amp; Prefix Hygiene</h4>
+              <p>Keep prompt prefixes append-only for KV-cache hits. Shrink <span class="ic">AGENTS.md</span> to a ~100-line map; move procedures to <span class="ic">SKILL.md</span>. Audit compaction so hypotheses don't turn into false facts.</p>
+            </div>
+            <div class="card">
+              <span class="badge badge-purple">Rung 02</span>
+              <h4>State ≠ Context ≠ Memory</h4>
+              <p>Separate <strong>Context</strong> (one inference call), <strong>Persistent State</strong> (SQLite/DB surviving crashes), and <strong>Memory</strong> (verified procedures &amp; labeled failed attempts).</p>
+            </div>
+            <div class="card">
+              <span class="badge badge-purple">Rung 03</span>
+              <h4>Events &amp; 5s Interruption</h4>
+              <p>Persist state and sleep at zero token cost waiting for webhooks/approvals (Arca pattern). Use DeepSeek's <strong>5-second backgrounding</strong> rule to steer long commands.</p>
+            </div>
+            <div class="card">
+              <span class="badge badge-purple">Rung 04</span>
+              <h4>Permissions Outside the Box</h4>
+              <p>Put deterministic approval hooks, surrogate credential proxies, and explicit task mandates outside the container the agent can edit.</p>
+            </div>
+            <div class="card">
+              <span class="badge badge-teal">Rung 05</span>
+              <h4>Verification Over Retry Bloat</h4>
+              <p>Alibaba &amp; Cornell (17 designs): an independent critic delivered <strong>+5.9 to +9.5 pts</strong> on Terminal-Bench 2.1 at 1.13–1.25× cost, and <strong>+3.9 to +6.6 pts</strong> on SWE-bench Verified at 1.00–1.04× cost.</p>
+            </div>
+            <div class="card">
+              <span class="badge badge-teal">Rung 06</span>
+              <h4>Delegation Last</h4>
+              <p>Never add multi-agent swarms for vibes. In <em>HarnessTax</em>, Codex subagents increased cost <strong>3.0×</strong> on Terminal-Bench 2.0 with zero accuracy lift.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Failure Diagnostic Triage Tool -->
+        <div class="section-gap card">
+          <div class="eyebrow">Interactive Triage · Yuan Tian et al. (Oct 2026)</div>
+          <h2>2. Failure Diagnostic Rule</h2>
+          <p>Select the failure symptom in your production traces:</p>
+          <div class="pill-row" id="diagPills">
+            <button type="button" class="pill-btn active" data-diag="process">Process Failures</button>
+            <button type="button" class="pill-btn" data-diag="content">Content Failures</button>
+            <button type="button" class="pill-btn" data-diag="drift">Silent Drift</button>
+            <button type="button" class="pill-btn" data-diag="bills">High Post-Upgrade Bills</button>
+          </div>
+          <div id="diagPanel" style="background:var(--bg-subtle); border:1px solid var(--border); border-radius:var(--r-sm); padding:14px;">
+            <p><strong>What Failure Looks Like:</strong> Infinite loops, blocked tool calls, exhausted budgets, missing context or files.</p>
+            <p><strong>What to Check First:</strong> Is a necessary tool unavailable, or did a permission rule correctly block an action?</p>
+            <p><strong>What to Try:</strong> <strong>Fix the harness.</strong> On DeepPlanning, evolving the harness raised Qwen3.5-4B's held-out delivery rate from <strong>55% → 90%</strong>.</p>
+          </div>
+        </div>
+
+        <!-- Build vs Buy vs Fork -->
+        <div class="section-gap">
+          <h2>3. Build vs. Buy vs. Fork (2026 Edition)</h2>
+          <div class="grid-3">
+            <div class="card">
+              <span class="badge badge-purple">Solo &amp; Small Teams</span>
+              <p>Adopt Claude Code, Codex Persistent Mode, Cursor, or lean open runtimes (Pi, OpenCode, dsh)—keep specs, tests, and MCP servers portable in your repo.</p>
+            </div>
+            <div class="card">
+              <span class="badge badge-teal">Enterprises</span>
+              <p>Own your durable harness on cloud primitives (Managed Agents, Cloudflare Agents SDK, LangGraph/Mastra, Modal) with external IAM, credential proxies, and append-only audit logs.</p>
+            </div>
+            <div class="card">
+              <span class="badge badge-neutral">Open-Weight &amp; Cost-Sensitive</span>
+              <p>Fork a modular open harness (dsh, Pi, OpenHands, OpenCode), enforce KV-cache prefix hygiene, and benchmark harness-specific LoRA adapters including failed runs.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5-Axis Evaluation Checklist -->
+        <div class="section-gap card">
+          <h2>4. Five-Axis Honest Harness Evaluation</h2>
+          <ol>
+            <li><strong>Task Success:</strong> Run tasks more than once, changing one variable at a time (repeat across a second model family for portability).</li>
+            <li><strong>Total Cost per Solved Task:</strong> Count failures and timeouts—they ate <strong>64.5%</strong> of spend in Runta &amp; Baseten's FrontierHarness study.</li>
+            <li><strong>Tail Latency (p95):</strong> Measure p95 under concurrent real-world interruptions, not just median speed.</li>
+            <li><strong>Safety &amp; Permission Integrity:</strong> <em>More Than Just a Model</em> found harness swaps shifted safety rates by <strong>10–46 percentage points</strong> on identical weights.</li>
+            <li><strong>Human Attention Tax:</strong> Track how often you had to intervene, unstick a run, or clean up a PR over a week.</li>
+          </ol>
+        </div>
+
+        <div class="panel-footer">
+          <button type="button" class="nav-step-btn" data-tab="tab-acts">← 03. Four Acts</button>
+          <button type="button" class="nav-step-btn" data-tab="tab-future">Next: 05. 2027 &amp; Beyond →</button>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           CHAPTER 05: 2027 & BEYOND
+           ==================================================================== -->
+      <section id="tab-future" class="panel" data-chapter-name="05. 2027 & Beyond">
+        <div class="eyebrow">Part IV · Where We Go Next</div>
+        <h1>2027 &amp; Beyond</h1>
+        <p class="subtitle">Four architectural bets shaping the next stack, plus the five bottom-line lessons of 2026.</p>
+
+        <!-- Four 2027 Bets -->
+        <div class="grid-2 section-gap">
+          <div class="card">
+            <span class="badge badge-purple">Bet 01 · System/360</span>
+            <h3>Separating the Contract From the Chip</h3>
+            <p>Echoing Amdahl, Blaauw &amp; Brooks (IBM, April 1964), 2027 separates durable, user-owned harnesses (permissions, crash recovery, MCP bridges, audit trails) from swappable base models + LoRA drivers. In Astra 6.3 inside Codex Persistent Mode, "one shot" hid 128 letter forms &amp; 273 strokes tested, 401/403 auth checks, and 2→12 fps video resampling.</p>
+          </div>
+
+          <div class="card">
+            <span class="badge badge-teal">Bet 02 · Self-Evolution + Security</span>
+            <h3>Self-Evolving Harnesses Meet Immutable Kernels</h3>
+            <p><strong>Harness²</strong> lifted GLM-5 by +11.5 pts to 75.7 on WorkBuddy-Bench without changing weights. <strong>SIM</strong> showed preserving the history of problems &amp; fixes beats inheriting a bare harness—paired strictly with Sentinel-style immutable security walls outside the workshop.</p>
+          </div>
+
+          <div class="card">
+            <span class="badge badge-purple">Bet 03 · Language = Harness</span>
+            <h3>Your Programming Language Is an Agent Harness</h3>
+            <p>Lauren Tan (@poteto) showed compilers &amp; lints beat markdown prompts—agents have zero "language strangeness budget." Driving Go TypeScript, <span class="ic">tsrs</span>, Astral <span class="ic">ty</span> 1.0 (24× speedup), Anthropic's Rust API (-70% CPU, -20% TTFT), OxCaml, Blood, Bend 2, Rattle, Rocq proofs across 123 C/C++ libs, and Bombadil (with caveats on Rattle spec bugs &amp; Cloudflare's <span class="ic">vinext</span> audit).</p>
+          </div>
+
+          <div class="card">
+            <span class="badge badge-teal">Bet 04 · Quiet Software</span>
+            <h3>Beyond Coding: Science, Ops &amp; Quiet Software</h3>
+            <p>Coding was the gym. Harness patterns now power scientific discovery loops, ByteDance's <strong>DeerFlow</strong>, <strong>Meta Muse</strong>, Nous Research's <strong>Hermes Agent</strong>, and MCP-wired internal integrations that run future requests with zero model calls.</p>
+          </div>
+        </div>
+
+        <!-- SIM CSS Bar Chart -->
+        <div class="section-gap card">
+          <div class="eyebrow">Self-Improvement Memory (SIM) · Table 6</div>
+          <h2>What Helps a New Model Catch Up? (Gemini 3.8 Flash Adapting Opus 5.5's Harness)</h2>
+          <div class="bar-chart">
+            <div class="bar-row"><span class="bar-label">Inherited Alone</span><div class="bar-track"><div class="bar-fill purple" style="width:73.4%;"></div></div><span class="bar-val">73.42</span></div>
+            <div class="bar-row"><span class="bar-label">+ Prev. Problems</span><div class="bar-track"><div class="bar-fill purple" style="width:79.2%;"></div></div><span class="bar-val">79.22</span></div>
+            <div class="bar-row"><span class="bar-label">+ Problems &amp; Fixes</span><div class="bar-track"><div class="bar-fill teal" style="width:84.8%;"></div></div><span class="bar-val">84.75 (+1.77)</span></div>
+            <div class="bar-row"><span class="bar-label">From Scratch (Ref)</span><div class="bar-track"><div class="bar-fill muted" style="width:83.0%;"></div></div><span class="bar-val">82.98</span></div>
+          </div>
+        </div>
+
+        <!-- The Bottom Line -->
+        <div class="section-gap card">
+          <div class="eyebrow">The Bottom Line</div>
+          <h2>Five Things to Remember From 2026</h2>
+          <div class="grid-2">
+            <div style="background:var(--bg-subtle); padding:12px; border-radius:var(--r-sm);"><strong>1. OS, not prompt glitter:</strong> Delete 80% of old instructions and you still need durable state, permissions, and verification.</div>
+            <div style="background:var(--bg-subtle); padding:12px; border-radius:var(--r-sm);"><strong>2. Evaluate Model × Harness:</strong> Swaps flip gaps by 38 pts, swing costs 5×, and move safety up to 46 pts.</div>
+            <div style="background:var(--bg-subtle); padding:12px; border-radius:var(--r-sm);"><strong>3. Open + LoRA competition:</strong> MIT-licensed DeepSeek Harness + 320 MB orthogonal LoRA drivers challenge closed vertical apps.</div>
+            <div style="background:var(--bg-subtle); padding:12px; border-radius:var(--r-sm);"><strong>4. Everything is a plugin—except permission:</strong> More workshop autonomy demands harder external walls.</div>
+            <div style="background:var(--bg-subtle); padding:12px; border-radius:var(--r-sm);"><strong>5. Human attention is the final benchmark:</strong> 23 inboxes and unreviewed slop aren't leverage.</div>
+          </div>
+        </div>
+
+        <div class="panel-footer">
+          <button type="button" class="nav-step-btn" data-tab="tab-playbook">← 04. Playbook</button>
+          <button type="button" class="nav-step-btn" data-tab="tab-canon">Next: 06. Canon →</button>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           CHAPTER 06: 2026 CANON (ALL 36 PRIMARY SOURCES)
+           ==================================================================== -->
+      <section id="tab-canon" class="panel" data-chapter-name="06. Canon">
+        <div class="eyebrow">Essential 2026 Reading</div>
+        <h1>The 2026 Primary Canon (36 Sources)</h1>
+        <p class="subtitle">Filter by category, search inline, or click Copy to grab any citation.</p>
+
+        <div class="pill-row" id="canonPills">
+          <button type="button" class="pill-btn active" data-cat="all">All (36)</button>
+          <button type="button" class="pill-btn" data-cat="foundations">Foundations &amp; Architecture (7)</button>
+          <button type="button" class="pill-btn" data-cat="deepseek">DeepSeek &amp; Cordis (3)</button>
+          <button type="button" class="pill-btn" data-cat="benchmarks">Benchmarks &amp; LoRA (11)</button>
+          <button type="button" class="pill-btn" data-cat="selfimp">Self-Improving &amp; Languages (10)</button>
+          <button type="button" class="pill-btn" data-cat="turing">Turing Post Series (5)</button>
+        </div>
+
+        <div style="margin-bottom:12px;">
+          <input type="text" id="canonSearch" class="search-input" style="max-width:100%;" placeholder="Filter 36 sources by author, title, or arXiv ID..." />
+        </div>
+
+        <div id="canonList" style="display:flex; flex-direction:column; gap:8px;">
+          <!-- Foundations & Architecture (7) -->
+          <div class="canon-item" data-cat="foundations"><div><span class="badge badge-purple">Foundations</span><div class="c-text"><strong>Mitchell Hashimoto</strong> — My AI Adoption Journey (Feb 5, 2026)</div></div><button type="button" class="copy-btn">Copy</button></div>
+          <div class="canon-item" data-cat="foundations"><div><span class="badge badge-purple">Foundations</span><div class="c-text"><strong>Ryan Lopopolo, OpenAI</strong> — Harness Engineering: Leveraging Codex in an Agent-First World (Feb 11, 2026)</div></div><button type="button" class="copy-btn">Copy</button></div>
+          <div class="canon-item" data-cat="foundations"><div><span class="badge badge-purple">Foundations</span><div class="c-text"><strong>Anthropic</strong> — Effective Harnesses for Long-Running Agents, Harness Design for Long-Running Application Development, and Scaling Managed Agents (Lance Martin, Gabe Cemaj &amp; Michael Cohen)</div></div><button type="button" class="copy-btn">Copy</button></div>
+          <div class="canon-item" data-cat="foundations"><div><span class="badge badge-purple">Foundations</span><div class="c-text"><strong>Birgitta Böckeler</strong> — Harness Engineering (MartinFowler.com)</div></div><button type="button" class="copy-btn">Copy</button></div>
+          <div class="canon-item" data-cat="foundations"><div><span class="badge badge-purple">Foundations</span><div class="c-text"><strong>Paul Barbaste et al.</strong> — Harness Engineering: Anatomy, Architecture, and Evolution of Coding Agents (arXiv:2609.00006)</div></div><button type="button" class="copy-btn">Copy</button></div>
+          <div class="canon-item" data-cat="foundations"><div><span class="badge badge-purple">Foundations</span><div class="c-text"><strong>The Focus AI</strong> — The Smallest Coding Agent (25-line reference harness)</div></div><button type="button" class="copy-btn">Copy</button></div>
+          <div class="canon-item" data-cat="foundations"><div><span class="badge badge-purple">Foundations</span><div class="c-text"><strong>Turing Post</strong> — 10 Best Sources to Explore Harness</div></div><button type="button" class="copy-btn">Copy</button></div>
+
+          <!-- DeepSeek & Cordis (3) -->
+          <div class="canon-item" data-cat="deepseek"><div><span class="badge badge-teal">DeepSeek &amp; Cordis</span><div class="c-text"><strong>DeepSeek</strong> — DeepSeek Harness (dsh, MIT) and the Cordis architecture</div></div><button type="button" class="copy-btn">Copy</button></div>
+          <div class="canon-item" data-cat="deepseek"><div><span class="badge badge-teal">DeepSeek &amp; Cordis</span><div class="c-text"><strong>Yifan Shi, Wei Zhang &amp; Tianyi Cui</strong> — A Programming Paradigm for Spatiotemporal Composability (arXiv:2608.25512) and the Cordis runtime</div></div><button type="button" class="copy-btn">Copy</button></div>
+          <div class="canon-item" data-cat="deepseek"><div><span class="badge badge-teal">DeepSeek &amp; Cordis</span><div class="c-text"><strong>DeepSeek Super-agent</strong> — Design essay on X and public prototype (dsh-superagent-prototype)</div></div><button type="button" class="copy-btn">Copy</button></div>
+
+          <!-- Benchmarks & LoRA (11) -->
+          <div class="canon-item" data-cat="benchmarks"><div><span class="badge badge-purple">Benchmarks &amp; LoRA</span><div class="c-text"><strong>Yixuan Li et al.</strong> — Finding the Right Fit: Model–Harness Interactions across Agent Tasks (arXiv:2610.00917)</div></div><button type="button" class="copy-btn">Copy</button></div>
+          <div class="canon-item" data-cat="benchmarks"><div><span class="badge badge-purple">Benchmarks &amp; LoRA</span><div class="c-text"><strong>Jian Mu, Ruibo Shen &amp; Yao Shu</strong> — Your Policy Is Secretly a Harness: The Decision Geometry of Agent Interfaces (arXiv:2610.37255)</div></div><button type="button" class="copy-btn">Copy</button></div>
+          <div class="canon-item" data-cat="benchmarks"><div><span class="badge badge-purple">Benchmarks &amp; LoRA</span><div class="c-text"><strong>Runta &amp; Baseten</strong> — FrontierHarness Eval v1.1</div></div><button type="button" class="copy-btn">Copy</button></div>
+          <div class="canon-item" data-cat="benchmarks"><div><span class="badge badge-purple">Benchmarks &amp; LoRA</span><div class="c-text"><strong>Melissa Z. Pan et al.</strong> — HarnessTax: How Much Does the Harness Matter for Coding Agents? (arXiv:2612.05657)</div></div><button type="button" class="copy-btn">Copy</button></div>
+          <div class="canon-item" data-cat="benchmarks"><div><span class="badge badge-purple">Benchmarks &amp; LoRA</span><div class="c-text"><strong>Microsoft Research</strong> — Freehand: The Bitter Lesson Comes to Agent Harnesses (arXiv:2612.02442)</div></div><button type="button" class="copy-btn">Copy</button></div>
+          <div class="canon-item" data-cat="benchmarks"><div><span class="badge badge-purple">Benchmarks &amp; LoRA</span><div class="c-text"><strong>More Than Just a Model</strong> — Evaluating the Effect of Agent Harnesses on Safety (arXiv:2612.09954)</div></div><button type="button" class="copy-btn">Copy</button></div>
+          <div class="canon-item" data-cat="benchmarks"><div><span class="badge badge-purple">Benchmarks &amp; LoRA</span><div class="c-text"><strong>Apple &amp; EPFL</strong> — How Much of a Harness Does a Strong Agent Need for Autonomous ML Engineering?</div></div><button type="button" class="copy-btn">Copy</button></div>
+          <div class="canon-item" data-cat="benchmarks"><div><span class="badge badge-purple">Benchmarks &amp; LoRA</span><div class="c-text"><strong>Philipp Schmid</strong> — I Deleted 90% of My Harness (And It Got Better), AI Engineer CODE 2026</div></div><button type="button" class="copy-btn">Copy</button></div>
+          <div class="canon-item" data-cat="benchmarks"><div><span class="badge badge-purple">Benchmarks &amp; LoRA</span><div class="c-text"><strong>Hugging Face</strong> — Introducing Harness Adapters (Nov 20, 2026) and the Pi adapter model card</div></div><button type="button" class="copy-btn">Copy</button></div>
+          <div class="canon-item" data-cat="benchmarks"><div><span class="badge badge-purple">Benchmarks &amp; LoRA</span><div class="c-text"><strong>Alex L. Zhang, Souradip Chakraborty &amp; Omar Khattab</strong> — Language Model Harnesses Can Be Compositional Generalizers (arXiv:2611.28298)</div></div><button type="button" class="copy-btn">Copy</button></div>
+          <div class="canon-item" data-cat="benchmarks"><div><span class="badge badge-purple">Benchmarks &amp; LoRA</span><div class="c-text"><strong>Pi Session Persistence</strong> — Pi session persistence on Cloudflare and Hatchet</div></div><button type="button" class="copy-btn">Copy</button></div>
+
+          <!-- Self-Improving & Languages (10) -->
+          <div class="canon-item" data-cat="selfimp"><div><span class="badge badge-teal">Self-Improving &amp; Languages</span><div class="c-text"><strong>Yoonho Lee et al.</strong> — Meta-Harness: End-to-End Optimization of Model Harnesses (arXiv:2603.28052)</div></div><button type="button" class="copy-btn">Copy</button></div>
+          <div class="canon-item" data-cat="selfimp"><div><span class="badge badge-teal">Self-Improving &amp; Languages</span><div class="c-text"><strong>Xinghua Lou et al.</strong> — AutoHarness: Improving LLM Agents by Automatically Synthesizing a Code Harness (arXiv:2603.03329)</div></div><button type="button" class="copy-btn">Copy</button></div>
+          <div class="canon-item" data-cat="selfimp"><div><span class="badge badge-teal">Self-Improving &amp; Languages</span><div class="c-text"><strong>Yuan Tian et al.</strong> — Harness Evolution Hits a Ceiling: When Weight Training Should Begin (arXiv:2610.11655)</div></div><button type="button" class="copy-btn">Copy</button></div>
+          <div class="canon-item" data-cat="selfimp"><div><span class="badge badge-teal">Self-Improving &amp; Languages</span><div class="c-text"><strong>Ruiyao Xu et al.</strong> — Harness²: Recursive Agent Harnessing for an Open World (arXiv:2610.14224)</div></div><button type="button" class="copy-btn">Copy</button></div>
+          <div class="canon-item" data-cat="selfimp"><div><span class="badge badge-teal">Self-Improving &amp; Languages</span><div class="c-text"><strong>Xin Yu et al.</strong> — Self-Improvement Memory Enables Continual Recursive Self-Improvement (arXiv:2611.18856)</div></div><button type="button" class="copy-btn">Copy</button></div>
+          <div class="canon-item" data-cat="selfimp"><div><span class="badge badge-teal">Self-Improving &amp; Languages</span><div class="c-text"><strong>Zhengxin Zhang et al.</strong> — Rethinking Verification in Agent Harnesses (arXiv:2610.34577)</div></div><button type="button" class="copy-btn">Copy</button></div>
+          <div class="canon-item" data-cat="selfimp"><div><span class="badge badge-teal">Self-Improving &amp; Languages</span><div class="c-text"><strong>Anthropic &amp; Theorem</strong> — LLMs Are Making Formal Software Verification Feasible at a Much Larger Scale (Oct 22, 2026)</div></div><button type="button" class="copy-btn">Copy</button></div>
+          <div class="canon-item" data-cat="selfimp"><div><span class="badge badge-teal">Self-Improving &amp; Languages</span><div class="c-text"><strong>Anthropic &amp; Modestas Valauskas</strong> — Rattle and Three Bugs in Anthropic's Verified Rattle Parser</div></div><button type="button" class="copy-btn">Copy</button></div>
+          <div class="canon-item" data-cat="selfimp"><div><span class="badge badge-teal">Self-Improving &amp; Languages</span><div class="c-text"><strong>AISafe Labs</strong> — Cloudflare's AI Wrote vinext for $1,100. We Audited It for $200 (Aug 17, 2026)</div></div><button type="button" class="copy-btn">Copy</button></div>
+          <div class="canon-item" data-cat="selfimp"><div><span class="badge badge-teal">Self-Improving &amp; Languages</span><div class="c-text"><strong>Armin Ronacher</strong> — A Language For Nobody (Dec 13, 2026)</div></div><button type="button" class="copy-btn">Copy</button></div>
+
+          <!-- Turing Post Series (5) -->
+          <div class="canon-item" data-cat="turing"><div><span class="badge badge-neutral">Turing Post Series</span><div class="c-text"><strong>Turing Post</strong> — Why DeepSeek Harness Is the End of Coding Agents as We Know Them</div></div><button type="button" class="copy-btn">Copy</button></div>
+          <div class="canon-item" data-cat="turing"><div><span class="badge badge-neutral">Turing Post Series</span><div class="c-text"><strong>Turing Post</strong> — OpenCode vs. OpenRouter: The Fight Over Your AI Models</div></div><button type="button" class="copy-btn">Copy</button></div>
+          <div class="canon-item" data-cat="turing"><div><span class="badge badge-neutral">Turing Post Series</span><div class="c-text"><strong>Turing Post</strong> — The Agent Can Rewrite Itself. So Who Controls It?</div></div><button type="button" class="copy-btn">Copy</button></div>
+          <div class="canon-item" data-cat="turing"><div><span class="badge badge-neutral">Turing Post Series</span><div class="c-text"><strong>Turing Post</strong> — AI Models Are Eating Their Harnesses. Now What?</div></div><button type="button" class="copy-btn">Copy</button></div>
+          <div class="canon-item" data-cat="turing"><div><span class="badge badge-neutral">Turing Post Series</span><div class="c-text"><strong>Turing Post</strong> — AI Models Didn't Eat Their Harnesses – They Married Them</div></div><button type="button" class="copy-btn">Copy</button></div>
+        </div>
+
+        <div class="panel-footer">
+          <button type="button" class="nav-step-btn" data-tab="tab-future">← 05. 2027 &amp; Beyond</button>
+          <button type="button" class="nav-step-btn invisible" data-tab="tab-canon">Next →</button>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var TABS = ['tab-overview', 'tab-anatomy', 'tab-acts', 'tab-playbook', 'tab-future', 'tab-canon'];
+
+      function activateTab(id) {
+        if (TABS.indexOf(id) === -1) return;
+
+        var panels = document.querySelectorAll('.panel');
+        for (var i = 0; i < panels.length; i++) {
+          panels[i].classList.toggle('active', panels[i].id === id);
+        }
+
+        var tabBtns = document.querySelectorAll('.tab-btn[data-tab]');
+        for (var j = 0; j < tabBtns.length; j++) {
+          var isMatch = tabBtns[j].getAttribute('data-tab') === id;
+          tabBtns[j].classList.toggle('active', isMatch);
+          tabBtns[j].setAttribute('aria-selected', isMatch ? 'true' : 'false');
+        }
+
+        var activeMobile = document.querySelector('#mobileNav .tab-btn[data-tab="' + id + '"]');
+        if (activeMobile && typeof activeMobile.scrollIntoView === 'function') {
+          try {
+            activeMobile.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+          } catch (err) {}
+        }
+
+        var resultsBox = document.getElementById('searchResults');
+        if (resultsBox) resultsBox.classList.remove('open');
+
+        try {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } catch (err) {
+          window.scrollTo(0, 0);
+        }
+      }
+
+      // 1. Bulletproof delegated click listener for all [data-tab] triggers
+      document.addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-tab]');
+        if (btn) {
+          e.preventDefault();
+          activateTab(btn.getAttribute('data-tab'));
+          return;
+        }
+
+        // Loop stepper
+        var loopBtn = e.target.closest('[data-loop]');
+        if (loopBtn) {
+          var step = loopBtn.getAttribute('data-loop');
+          var lpBtns = document.querySelectorAll('#loopPills .pill-btn');
+          for (var i = 0; i < lpBtns.length; i++) {
+            lpBtns[i].classList.toggle('active', lpBtns[i].getAttribute('data-loop') === step);
+          }
+          var lines = document.querySelectorAll('#loopCode .code-line');
+          for (var k = 0; k < lines.length; k++) {
+            lines[k].classList.toggle('hl', lines[k].getAttribute('data-cline') === step);
+          }
+          var copy = {
+            '1': '<h4>1. Expose Tool</h4><p>Tell the model it has a <span class="ic">bash</span> tool capable of running shell commands against the real environment.</p>',
+            '2': '<h4>2. Ask Model</h4><p>Send the conversation plus tool schema. Instead of guessing, the model emits a structured request to run a shell command.</p>',
+            '3': '<h4>3. Execute Shell</h4><p><strong>Your software—not the model—runs the command</strong> against the real filesystem and terminal.</p>',
+            '4': '<h4>4. Loop while(true)</h4><p>Append the command output to message history and call the model again until it stops requesting tools.</p>'
+          };
+          var desc = document.getElementById('loopDesc');
+          if (desc && copy[step]) desc.innerHTML = copy[step];
+          return;
+        }
+
+        // Act filter
+        var actBtn = e.target.closest('[data-act-filter]');
+        if (actBtn) {
+          var af = actBtn.getAttribute('data-act-filter');
+          var afBtns = document.querySelectorAll('#actFilterPills .pill-btn');
+          for (var m = 0; m < afBtns.length; m++) {
+            afBtns[m].classList.toggle('active', afBtns[m].getAttribute('data-act-filter') === af);
+          }
+          var cards = document.querySelectorAll('.act-card');
+          for (var n = 0; n < cards.length; n++) {
+            cards[n].classList.toggle('hidden', af !== 'all' && cards[n].getAttribute('data-act') !== af);
+          }
+          return;
+        }
+
+        // Diagnostic triage
+        var diagBtn = e.target.closest('[data-diag]');
+        if (diagBtn) {
+          var dk = diagBtn.getAttribute('data-diag');
+          var dBtns = document.querySelectorAll('#diagPills .pill-btn');
+          for (var d = 0; d < dBtns.length; d++) {
+            dBtns[d].classList.toggle('active', dBtns[d].getAttribute('data-diag') === dk);
+          }
+          var diagMap = {
+            process: '<p><strong>What Failure Looks Like:</strong> Infinite loops, blocked tool calls, exhausted budgets, missing context or files.</p><p><strong>What to Check First:</strong> Is a necessary tool unavailable, or did a permission rule correctly block an action?</p><p><strong>What to Try:</strong> <strong>Fix the harness.</strong> On DeepPlanning, evolving the harness raised Qwen3.5-4B held-out delivery from <strong>55% → 90%</strong>.</p>',
+            content: '<p><strong>What Failure Looks Like:</strong> The run finishes cleanly, yet the plan or patch is weak.</p><p><strong>What to Check First:</strong> Can the model see the right information? Has it learned to use the interface?</p><p><strong>What to Try:</strong> <strong>Compare models or train a LoRA adapter.</strong> Adding a LoRA to Qwen3.5-9B cut content failures from ~1 in 4 to 1 in 20.</p>',
+            drift: '<p><strong>What Failure Looks Like:</strong> Agent ignores AGENTS.md, writes shortcuts, or passes weak self-written tests.</p><p><strong>What to Check First:</strong> Is the rule merely advisory? Do the tests actually catch the failure you care about?</p><p><strong>What to Try:</strong> <strong>Move rules into enforceable sensors:</strong> compiler checks, lint rules, deterministic simulation, or an independent critic.</p>',
+            bills: '<p><strong>What Failure Looks Like:</strong> New model matches old score, yet token cost stays stubbornly high.</p><p><strong>What to Check First:</strong> Look for stale instructions, bloated tool schemas, KV-cache misses, and extra turns.</p><p><strong>What to Try:</strong> <strong>Run deletion ablations:</strong> tag workarounds with the model version they compensated for, remove one at a time, and re-measure.</p>'
+          };
+          var dp = document.getElementById('diagPanel');
+          if (dp && diagMap[dk]) dp.innerHTML = diagMap[dk];
+          return;
+        }
+
+        // Canon category filter
+        var catBtn = e.target.closest('#canonPills [data-cat]');
+        if (catBtn) {
+          var cat = catBtn.getAttribute('data-cat');
+          var cBtns = document.querySelectorAll('#canonPills .pill-btn');
+          for (var c = 0; c < cBtns.length; c++) {
+            cBtns[c].classList.toggle('active', cBtns[c].getAttribute('data-cat') === cat);
+          }
+          filterCanon(cat);
+          return;
+        }
+
+        // Copy citation button
+        var copyBtn = e.target.closest('.copy-btn');
+        if (copyBtn) {
+          var item = copyBtn.closest('.canon-item');
+          var textEl = item ? item.querySelector('.c-text') : null;
+          if (textEl) {
+            var ta = document.createElement('textarea');
+            ta.value = textEl.textContent.trim();
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy'); } catch (err) {}
+            document.body.removeChild(ta);
+            copyBtn.textContent = 'Copied!';
+            setTimeout(function () { copyBtn.textContent = 'Copy'; }, 1400);
+          }
+          return;
+        }
+
+        // Close search dropdown when clicking outside
+        if (!e.target.closest('.search-wrap')) {
+          var sr = document.getElementById('searchResults');
+          if (sr) sr.classList.remove('open');
+        }
+      });
+
+      // 2. Theme Toggle (safe localStorage)
+      var themeBtn = document.getElementById('themeToggle');
+      function setTheme(mode) {
+        document.documentElement.setAttribute('data-theme', mode);
+        if (themeBtn) themeBtn.textContent = mode === 'dark' ? '☀ Light' : '☾ Dark';
+        try { window.localStorage.setItem('harness2026_theme', mode); } catch (e) {}
+      }
+      try {
+        var saved = window.localStorage.getItem('harness2026_theme');
+        if (saved === 'dark' || saved === 'light') setTheme(saved);
+      } catch (e) {}
+      if (themeBtn) {
+        themeBtn.addEventListener('click', function () {
+          var cur = document.documentElement.getAttribute('data-theme');
+          setTheme(cur === 'dark' ? 'light' : 'dark');
+        });
+      }
+
+      // 3. Canon inline search + category filter
+      var activeCanonCat = 'all';
+      var canonSearch = document.getElementById('canonSearch');
+      function filterCanon(cat) {
+        if (typeof cat === 'string') activeCanonCat = cat;
+        var q = canonSearch ? canonSearch.value.trim().toLowerCase() : '';
+        var items = document.querySelectorAll('#canonList .canon-item');
+        for (var i = 0; i < items.length; i++) {
+          var matchCat = activeCanonCat === 'all' || items[i].getAttribute('data-cat') === activeCanonCat;
+          var matchQ = !q || items[i].textContent.toLowerCase().indexOf(q) !== -1;
+          items[i].classList.toggle('hidden', !(matchCat && matchQ));
+        }
+      }
+      if (canonSearch) {
+        canonSearch.addEventListener('input', function () { filterCanon(); });
+      }
+
+      // 4. Global Live Search across all 6 chapters
+      var globalSearch = document.getElementById('globalSearch');
+      var searchClear = document.getElementById('searchClear');
+      var searchResults = document.getElementById('searchResults');
+
+      var searchIndex = [];
+      var allPanels = document.querySelectorAll('.panel');
+      for (var p = 0; p < allPanels.length; p++) {
+        var pid = allPanels[p].id;
+        var pname = allPanels[p].getAttribute('data-chapter-name') || pid;
+        var headings = allPanels[p].querySelectorAll('h2, h3, .canon-item');
+        for (var h = 0; h < headings.length; h++) {
+          var txt = headings[h].textContent.trim();
+          if (txt) searchIndex.push({ tab: pid, chapter: pname, title: txt.slice(0, 90), full: txt.toLowerCase() });
+        }
+      }
+
+      if (globalSearch) {
+        globalSearch.addEventListener('input', function () {
+          var q = globalSearch.value.trim().toLowerCase();
+          if (searchClear) searchClear.style.display = q ? 'block' : 'none';
+          if (!q) {
+            searchResults.classList.remove('open');
+            return;
+          }
+          var hits = [];
+          for (var i = 0; i < searchIndex.length && hits.length < 8; i++) {
+            if (searchIndex[i].full.indexOf(q) !== -1) hits.push(searchIndex[i]);
+          }
+          if (!hits.length) {
+            searchResults.innerHTML = '<div style="padding:10px 12px; font-size:0.82rem; color:var(--ink-muted);">No matches found.</div>';
+          } else {
+            var html = '';
+            for (var j = 0; j < hits.length; j++) {
+              html += '<button type="button" class="search-item" data-tab="' + hits[j].tab + '">' +
+                '<span class="search-item-title">' + hits[j].title.replace(/</g, '&lt;') + '</span>' +
+                '<span class="search-item-meta">' + hits[j].chapter + '</span></button>';
+            }
+            searchResults.innerHTML = html;
+          }
+          searchResults.classList.add('open');
+        });
+      }
+
+      if (searchClear) {
+        searchClear.addEventListener('click', function () {
+          globalSearch.value = '';
+          searchClear.style.display = 'none';
+          searchResults.classList.remove('open');
+        });
+      }
+
+      // 5. Keyboard shortcuts: 1-6 for chapters, / for search
+      document.addEventListener('keydown', function (e) {
+        var tag = document.activeElement ? document.activeElement.tagName : '';
+        if (tag === 'INPUT' || tag === 'TEXTAREA') {
+          if (e.key === 'Escape') {
+            document.activeElement.blur();
+            if (searchResults) searchResults.classList.remove('open');
+          }
+          return;
+        }
+        if (e.key === '/' && globalSearch) {
+          e.preventDefault();
+          globalSearch.focus();
+        } else if (e.key >= '1' && e.key <= '6') {
+          activateTab(TABS[Number(e.key) - 1]);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
